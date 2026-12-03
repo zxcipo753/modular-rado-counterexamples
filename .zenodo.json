@@ -5,8 +5,7 @@
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliation": "The University of Melbourne"
+      "orcid": "0009-0008-3096-1669"
     },
     {
       "name": "Peng, Qian",
@@ -16,7 +15,7 @@
   ],
   "description": "<p>For any fixed number of colours and every sufficiently large prime p, we construct a four-variable equation modulo p² with four pairwise distinct unit coefficients and no zero nonempty coefficient subsum. Every colouring of the units with that palette forces a monochromatic solution with four pairwise distinct coordinates. A difference-set theorem for coloured fibres over finite cyclic groups gives this example, a ternary example with one nonunit coefficient, and dyadic examples in which each colouring admits a solution with every coordinate outside the prescribed subgroup.</p><p>An earlier public Lean submission by bufoproover proves Milićević’s dyadic conjecture false. We give the prime-square unit consequence of its Ramsey construction and verify that consequence in Lean. Uygun’s April 2026 Theorem 1 states a bound depending on the dyadic subsum depth, which can grow at fixed arity. The integer boundedness conjecture and Green’s prime-field question remain open. <a href=\"https://github.com/lefttosolve2/open-math-agents/pull/185601\">Earlier public submission</a>. <a href=\"https://doi.org/10.5281/zenodo.19781581\">April preprint</a>.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean 4 formalization and drafting. Google Gemini assisted with verification review and manuscript editing.</p><p><a href=\"https://github.com/zxcipo753/modular-rado-counterexamples\">Source repository and verification instructions</a>.</p>",
   "publication_date": "2026-12-03",
-  "version": "v1.1.0",
+  "version": "v1.1.1",
   "license": "cc-by-4.0",
   "keywords": [
     "arithmetic Ramsey theory",
@@ -27,5 +26,5 @@
     "Lean 4"
   ],
   "language": "eng",
-  "doi": "10.5281/zenodo.24777210"
+  "doi": "10.5281/zenodo.24780096"
 }

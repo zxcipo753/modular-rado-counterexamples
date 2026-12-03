@@ -1,10 +1,10 @@
 # Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture
 
-Peiwei Wu and Qian Peng, The University of Melbourne. Correspondence to Qian Peng, <qianpeng@student.unimelb.edu.au>.
+Peiwei Wu and Qian Peng. Correspondence to Qian Peng (The University of Melbourne), <qianpeng@student.unimelb.edu.au>.
 
-**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.1.0. [Zenodo version DOI](https://doi.org/10.5281/zenodo.24777210) · [First public version](https://doi.org/10.5281/zenodo.24776931).
+**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.1.1. [Zenodo version DOI](https://doi.org/10.5281/zenodo.24780096) · [First public version](https://doi.org/10.5281/zenodo.24776931).
 
-For every fixed palette, the row `(q, 1, -1-2q)` forces a solution with pairwise distinct coordinates modulo `q²`. For all sufficiently large primes `q`, the variables can be taken in the unit group. For `q = 2^m` and all sufficiently large `m`, every coordinate can be taken outside the multiples of `2^(m-1)`, and the maximal subsum depth is exactly `m+1`. The row `(1+4q, -1-3q, 1, -1-2q)` gives both conclusions with four distinct unit coefficients and four pairwise distinct coordinates. See the [paper](paper/manuscript.pdf), [editable LaTeX](paper/manuscript.tex) and [Markdown](paper/manuscript.md).
+For every fixed palette, the row `(q, 1, -1-2q)` forces a solution with pairwise distinct coordinates modulo `q²`. For all sufficiently large primes `q`, the variables can be taken in the unit group. For `q = 2^m` and all sufficiently large `m`, every coordinate can be taken outside the multiples of `2^(m-1)`, and the maximal subsum depth is exactly `m+1`. The row `(1+4q, -1-3q, 1, -1-2q)` gives both conclusions with four distinct unit coefficients and four pairwise distinct coordinates. See the [paper](paper/manuscript.pdf) and [editable LaTeX](paper/manuscript.tex).
 
 The prime-power formulation appears in §6.3 of Fox's public author manuscript. Milićević's formulation appears in §11 of the 2023 problem collection. The source note distinguishes the journal record, the author manuscript, and Green's prime-field question. [Source verification](logs/source-check.md)
 
@@ -46,10 +46,10 @@ python3 scripts/check_units.py
 python3 scripts/check_ramsey_faces.py
 ```
 
-Build the editable LaTeX with Tectonic. The environment variable `TECTONIC` may specify its executable path.
+Build the manuscript directly from the revised LaTeX source with Tectonic.
 
 ```sh
-python3 scripts/build_paper.py
+tectonic paper/manuscript.tex
 ```
 
 ## Author contributions and use of AI
