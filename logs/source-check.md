@@ -1,0 +1,11 @@
+# Textual witnesses checked on 3 December 2026
+
+The publisher records Jacob Fox and Daniel J. Kleitman, *On Rado's Boundedness Conjecture*, Journal of Combinatorial Theory, Series A 113, no. 1 (January 2006), 84–100. The ScienceDirect listing labels it “Open archive”. The PDF request in this session returned a publisher HTML page. Consequently the paper identifies §6.3 and p. 13 as locations in the author manuscript. [Publisher record](https://www.sciencedirect.com/science/article/pii/S0097316505001287) · [DOI](https://doi.org/10.1016/j.jcta.2005.07.004)
+
+The 16-page PDF in the project's sources matches the copy linked from Fox's publications page byte for byte. Its SHA-256 is `01c83c30771cbf021b4e5cf11bd5a7529509825d35aad1aa61d1ac045be104ca`. Conjecture 5 on manuscript p. 13 specifies a prime power and quantifies over a colouring of the units. Its hypothesis covers each nonempty coefficient subsum modulo that prime power. As an independent version check, the author manuscript reports a 36-colour integer result in §6.3, while the journal abstract reports 24. [Fox's publications](https://stanford.edu/~jacobfox/publications) · [Author manuscript](https://drive.google.com/file/d/1W2aKnYRcKeGfKI3dbDLoDglwdy4NSFYo/view)
+
+A local search of Documents, Downloads and Desktop covered filenames and PDF metadata. Among 11,276 readable local PDFs, 245 candidates matched the author/journal page counts or relevant title metadata and were checked by their opening page. The author manuscript was the only matching copy. Cloud-only placeholders (339) and one unreadable file were excluded.
+
+In §11, p. 23, Milićević attributes the unit-domain conjecture to Fox and Kleitman and cites their journal article. He does not reproduce the prime-power quantifier in that sentence. His own Conjecture 11.1 specifies all residues modulo a power of two and requires divisibility of every coordinate of every monochromatic solution. [Milićević's contribution](https://arxiv.org/pdf/2310.18163#page=23)
+
+Green's comments on Problem 21 on pp. 13–14 single out a prime modulus and the nonzero elements of the prime field. Neither square-modulus construction addresses it. [Green's problem collection](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=14)

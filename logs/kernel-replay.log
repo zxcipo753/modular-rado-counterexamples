@@ -1,0 +1,14 @@
+lake env leanchecker -v Fibers
+replaying Fibers
+replaying Fibers.Fourier
+replaying Fibers.Transforms
+replaying Fibers.Rows
+replaying Fibers.Digits
+replaying Fibers.Packing
+replaying Fibers.Arcs
+replaying Fibers.Grid
+replaying Fibers.Counts
+replaying Fibers.Lifting
+replaying Fibers.Applications
+replaying Fibers.Conjectures
+exit 0

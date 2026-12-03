@@ -1,0 +1,23 @@
+lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+lake --version
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+exit 0
+lake clean modularFibers
+exit 0
+lake build Fibers
+✔ [3253/3265] Built Fibers.Fourier (1.9s)
+✔ [3254/3265] Built Fibers.Transforms (2.3s)
+✔ [3255/3265] Built Fibers.Counts (2.4s)
+✔ [3256/3265] Built Fibers.Rows (2.5s)
+✔ [3257/3265] Built Fibers.Packing (2.2s)
+✔ [3258/3265] Built Fibers.Arcs (2.5s)
+✔ [3259/3265] Built Fibers.Grid (2.3s)
+✔ [3260/3265] Built Fibers.Digits (2.0s)
+✔ [3261/3265] Built Fibers.Lifting (3.2s)
+✔ [3262/3265] Built Fibers.Applications (2.8s)
+✔ [3263/3265] Built Fibers.Conjectures (1.8s)
+✔ [3264/3265] Built Fibers (1.7s)
+Build completed successfully (3265 jobs).
+exit 0

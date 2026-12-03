@@ -1,0 +1,30 @@
+{
+  "title": "Counterexamples to two modular versions of Rado's boundedness conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliation": "The University of Melbourne"
+    }
+  ],
+  "description": "<p>For every fixed number of colours, we construct monochromatic solutions with pairwise distinct coordinates that disprove two modular versions of Rado's boundedness conjecture. Over the units modulo the square of every sufficiently large prime, a three-variable equation has no vanishing nonempty coefficient subsum and still forces a monochromatic solution. Over the rings of integers modulo powers of two, the same family forces every coordinate of a solution outside the subgroup prescribed by the dyadic conjecture. A four-variable construction gives both counterexamples with four distinct unit coefficients. A finite Fourier argument on coloured fibres yields the two families. The archive includes the English paper, Lean 4 proofs, verification logs and two finite certificates.</p><p><b>Author contributions and use of AI.</b> Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested the distinct-unit four-variable strengthening and coordinate injectivity, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the mathematical construction, literature and source-version verification, computational checks, Lean 4 formalization, and initial drafting; Google Gemini assisted with verification review and manuscript editing.</p><p>Source code and verification instructions: <a href=\"https://github.com/zxcipo753/modular-rado-counterexamples\">https://github.com/zxcipo753/modular-rado-counterexamples</a>.</p>",
+  "publication_date": "2026-12-03",
+  "version": "v1.0.0",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "arithmetic Ramsey theory",
+    "Rado boundedness conjecture",
+    "prime powers",
+    "monochromatic linear equations",
+    "finite Fourier analysis",
+    "Lean 4"
+  ],
+  "language": "eng",
+  "doi": "10.5281/zenodo.24776931"
+}

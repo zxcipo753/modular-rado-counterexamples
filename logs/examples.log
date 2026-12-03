@@ -1,0 +1,13 @@
+1350 finite Fourier identities and shift bounds checked
+Independent translation averaging checked exactly
+q=3, eligible vertices=6, injective supports=2
+q=4, eligible vertices=8, injective supports=40
+q=5, eligible vertices=20, injective supports=240
+q=7, eligible vertices=42, injective supports=1344
+q=8, eligible vertices=48, injective supports=1776
+480 square-modulus four-coordinate constructions and perturbed controls checked
+q=5, variables=60, clauses=740, DRAT VERIFIED
+q=8, variables=144, clauses=5376, DRAT VERIFIED
+504 moduli: unit coefficients, distinct residues and all 15 subsums checked
+1952 ordered ternary solutions modulo 64; 124928 shifts exhaustively checked
+1800 planted colour-word trials checked with 1–4 colours, including wraparound

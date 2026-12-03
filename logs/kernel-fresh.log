@@ -1,0 +1,3 @@
+lake env leanchecker --fresh -v Fibers
+replaying Fibers with --fresh
+exit 0
