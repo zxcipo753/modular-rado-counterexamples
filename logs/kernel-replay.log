@@ -9,6 +9,7 @@ replaying Fibers.Arcs
 replaying Fibers.Grid
 replaying Fibers.Counts
 replaying Fibers.Lifting
+replaying Fibers.RamseyComparison
 replaying Fibers.Applications
 replaying Fibers.Conjectures
 exit 0

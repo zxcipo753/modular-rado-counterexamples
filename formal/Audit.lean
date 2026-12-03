@@ -32,3 +32,7 @@ import Fibers
 #print axioms ModularFibers.not_milicevic_three
 #print axioms ModularFibers.not_fox_kleitman_four
 #print axioms ModularFibers.not_milicevic_four
+
+#print axioms ModularFibers.finite_ramsey_faces
+#print axioms ModularFibers.ramsey_subsums
+#print axioms ModularFibers.ramsey_prime_units

@@ -15,7 +15,7 @@
 \allowdisplaybreaks
 
 \hypersetup{
-  pdftitle={Counterexamples to two modular versions of Rado's boundedness conjecture},
+  pdftitle={Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture},
   pdfauthor={Peiwei Wu and Qian Peng},
   pdfkeywords={Arithmetic Ramsey theory, Rado's boundedness conjecture, prime powers, monochromatic linear equations, finite Fourier analysis}
 }
@@ -34,15 +34,16 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\1}{\mathbf{1}}
 
-\title{\textbf{Counterexamples to two modular versions of\\ Rado's boundedness conjecture}}
-\author{Peiwei Wu \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\title{\textbf{Coloured fibres and counterexamples to the\\ Fox--Kleitman prime-power conjecture}}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[3pt]
+\small The University of Melbourne}
 \date{3 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Fox and Kleitman conjectured that for every $k \ge 1$ there exists a bound $K(k)$ such that, for any prime power $P = p^j$ and any $k$-variable homogeneous linear equation whose nonempty coefficient subsums are all nonzero modulo $P$, the unit group $(\Z/P\Z)^\times$ admits a $K(k)$-colouring avoiding monochromatic solutions. Mili\'cevi\'c subsequently proposed a related bound on the full ring $\Z/2^r\Z$, requiring every coordinate of every monochromatic solution to be divisible by $2^{r-d}$, where $d$ is the maximal $2$-adic valuation among the nonempty coefficient subsums. We disprove both conjectures in three variables: for every fixed number of colours $R$, the equation $qx + y - (1+2q)z \equiv 0 \pmod{q^2}$ forces a monochromatic solution with pairwise distinct coordinates whenever $q$ is a sufficiently large prime (over the unit group) or a sufficiently large power of two (with every coordinate indivisible by $q/2$). A lifting argument extends both counterexamples to the four-variable equation $(1+4q)x_1 - (1+3q)x_2 + x_3 - (1+2q)x_4 \equiv 0 \pmod{q^2}$, in which all four coefficients are pairwise distinct units modulo $q^2$. The proof rests on a difference-set lemma for coloured fibres over finite cyclic groups proved via finite Fourier analysis, and the entire argument---including the literal negations of both conjectures in three and four variables---has been formally verified in Lean~4.
+Fox and Kleitman asked whether a bounded number of colours, depending only on the arity of a homogeneous linear equation, suffices to avoid its monochromatic solutions among the units modulo a prime power whenever every nonempty coefficient subsum is nonzero. For every fixed palette and every sufficiently large prime $p$, we give an equation modulo $p^2$ with four pairwise distinct unit coefficients for which every colouring of the units contains a solution with four pairwise distinct coordinates. The construction also gives a three-variable example and forces solutions outside the divisibility threshold in Mili\'cevi\'c's dyadic conjecture. Both families follow from a difference-set theorem for coloured fibres over a cyclic group with a small set of excluded fibres. We also give the prime-square consequence of an earlier dyadic Ramsey construction of \texttt{bufoproover}. Lean~4 proofs accompany the results.
 \end{abstract}
 
 \medskip
@@ -61,7 +62,7 @@ Motivated by that reduction, two modular analogues of Rado's boundedness conject
 \end{enumerate}
 Note that for $0 \le e \le r$, divisibility by $2^e$ is well defined on residue classes in $\Z/2^r\Z$.
 
-In this paper we show that both modular conjectures fail already for $k = 3$.
+An earlier public Lean proof by \texttt{bufoproover} \cite{Buf26} refutes Mili\'cevi\'c's conjecture with the row $(1,1,-1-2^h)$. Its four-point identity also gives a short proof for prime-square units, which we detail below. Our approach treats a different row, in which one coefficient is divisible by the base $q$, and gives a four-variable example with distinct unit coefficients. The common ingredient is a difference-set result for a family of dense sets, one in each fibre, whose target translates depend on the fibre (Theorem~\ref{thm:fibres}).
 
 \begin{theorem}\label{thm:three}
 Fix an integer $R \ge 1$ and consider the three-variable coefficient vector
@@ -77,7 +78,7 @@ Fix an integer $R \ge 1$ and consider the three-variable coefficient vector
 \end{enumerate}
 \end{theorem}
 
-In Fox and Kleitman's formulation, the unit restriction applies to the variables rather than the coefficients; in Theorem~\ref{thm:three}, the first coefficient $q$ is a zero-divisor modulo $q^2$. A simple lifting argument over four variables removes even this feature, showing that both conjectures continue to fail when every coefficient is required to be a distinct unit modulo $q^2$.
+The first coefficient of $a(q)$ is a zero-divisor modulo $q^2$. Fox and Kleitman's unit condition concerns the variables. The next theorem imposes a unit condition on the coefficients as well, and keeps both the four coefficients and the four coordinates pairwise distinct.
 
 \begin{theorem}\label{thm:four}
 Fix an integer $R \ge 1$ and consider the four-variable coefficient vector
@@ -91,11 +92,19 @@ For every $q \ge 8$, the four entries of $a'(q)$ are pairwise distinct units mod
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Scope and bibliographic variants]\label{rem:scope}
-Two points of scope should be noted. First, the composite modulus $q^2$ is essential to our digit-cancellation mechanism: over a prime field $\F_p$, the first coefficient of $a(p)$ vanishes modulo $p$, and the subsum $(1+4p)+(-1-3p)=p$ of $a'(p)$ likewise vanishes modulo $p$. Accordingly, Theorems~\ref{thm:three} and~\ref{thm:four} leave open both Ben Green's prime-modulus question over $\F_p^\times$ \cite[Problem~21, pp.~13--14]{Green} and Rado's original integer boundedness conjecture for $k \ge 4$.
+\paragraph{The earlier Ramsey construction.}
+The public Lean submission of \texttt{bufoproover} \cite{Buf26} concerns the dyadic ring. To see what its construction implies for units, fix $R$ and take $N$ so that every $R$-colouring of the four-element subsets of an $N$-element set has a homogeneous five-element subset. Put $S=\{2^j:0\le j<N\}$ and take any prime $p>2^N$. Given an $R$-colouring of the units modulo $p^2$, colour each increasing quadruple $a<b<c<e$ of $S$ by the colour of
+\[
+ F(a,b,c,e)=c-b+p(e-a)\pmod{p^2}.
+\]
+The low digit $c-b$ lies strictly between $0$ and $p$, so every quadruple receives a colour. Take a homogeneous $a<b<m<c<e$ and put
+\[
+ x=F(a,b,m,c),\qquad y=F(b,m,c,e),\qquad z=F(a,b,c,e).
+\]
+Then $x+y-(1+p)z=-p^2(e-a)$ for the displayed integer representatives. The low digits satisfy $0<m-b<c-m<c-b<p$, since $c\ge 2m$. Thus $x,y,z$ are pairwise distinct monochromatic units. The seven nonempty subsums of $(1,1,-1-p)$ are $1,1,-1-p,2,-p,-p,1-p$, all nonzero modulo $p^2$. This argument already gives a three-variable counterexample to the prime-power unit conjecture. Theorem~\ref{thm:four} gives four distinct coefficient residues as well.
 
-Second, the prime-power unit formulation cited above appears as Conjecture~5 in \S 6.3 (p.~13) of the publicly circulated author manuscript of Fox and Kleitman \cite{FK06}, whereas Mili\'cevi\'c \cite[p.~23]{Mil23} states the unit-domain conjecture immediately before Conjecture~11.1 while referencing the published journal article. Our counterexamples apply directly to this unit-domain prime-power formulation and to Mili\'cevi\'c's Conjecture~11.1 verbatim.
-\end{remark}
+\paragraph{Scope and sources.}
+We use Conjecture~5 as stated on p.~13 of Fox and Kleitman's public author manuscript \cite{FK06}. Mili\'cevi\'c recalls the unit-domain question immediately before his dyadic conjecture \cite[p.~23]{Mil23}. A related preprint by Uygun \cite[Theorem~1]{Uyg26} states a dyadic colouring bound of $1+(d+1)2^d$ for $d<r$. In Theorems~\ref{thm:three} and~\ref{thm:four}, $d=m+1$ grows with $m$ even at fixed arity, so these conclusions are compatible. Green's formulation over $\F_p^\times$ \cite[Problem~21, pp.~13--14]{Green} requires a prime modulus. On reduction modulo $p$, the first coefficient of $a(p)$ vanishes, and $a'(p)$ has the vanishing subsum $(1+4p)+(-1-3p)$. The pure prime-field question and the integer boundedness conjecture for $k\ge4$ remain open.
 
 \section{A difference-set lemma for coloured fibres}\label{sec:fibres}
 
@@ -304,20 +313,26 @@ $4$ & $-q$ & $m$ \\
 
 \section{Formal verification and small finite refutations}\label{sec:formal}
 
-The complete proofs of Theorems~\ref{thm:three} and~\ref{thm:four}---together with the literal fixed-arity negations of both conjectures---have been formally verified in Lean~4.33.1 (pinned to Mathlib commit \texttt{0df444a3}) with no \texttt{sorry} and no custom axioms. The formalization is organized into twelve modules under the namespace \texttt{ModularFibers}:
+The complete proofs of Theorems~\ref{thm:three} and~\ref{thm:four}---together with the literal fixed-arity negations of both conjectures---have been formally verified in Lean~4.33.1 (pinned to Mathlib commit \texttt{0df444a3}) with no \texttt{sorry} and no custom axioms. The formalization is organized into thirteen modules under the namespace \texttt{ModularFibers}:
 \begin{itemize}[leftmargin=2em, itemsep=0.25em]
   \item \emph{Finite Fourier analysis and coloured fibres:} \texttt{Fourier.lean}, \texttt{Transforms.lean}, \texttt{Arcs.lean}, \texttt{Counts.lean}, \texttt{Packing.lean}, and \texttt{Grid.lean} prove orthogonality, Fourier inversion, Parseval's identity (using unnormalized sums $\sum_k |\sum_x f(x)\overline{e_k(x)}|^2 = q\sum_x |f(x)|^2$), Lemma~\ref{lem:shift}, the compactness circle partition, exact translation averaging, and Theorem~\ref{thm:fibres} (\texttt{colored\_fibres}).
   \item \emph{Arithmetic rows, lifting, and literal negations:} \texttt{Rows.lean}, \texttt{Digits.lean}, \texttt{Lifting.lean}, \texttt{Applications.lean}, and \texttt{Conjectures.lean} (assembled in \texttt{Fibers.lean}) establish the equivalence between integer and residue-ring $2$-adic depth for exponents $j \le r$, the four uniform asymptotic theorems (\texttt{prime\_\allowbreak three\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak three\_\allowbreak eventually}, \texttt{prime\_\allowbreak four\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak four\_\allowbreak eventually}), and the four fixed-arity refutations (\texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak three}, \texttt{not\_\allowbreak milicevic\_\allowbreak three}, \texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak four}, \texttt{not\_\allowbreak milicevic\_\allowbreak four}).
+  \item \emph{Ramsey comparison.} \texttt{RamseyComparison.lean} proves a finite bound for the three faces used above and deduces the prime-square theorem for $(1,1,-1-p)$, including nonvanishing subsums and injective unit solutions (\texttt{ramsey\_prime\_units}).
 \end{itemize}
-An automated verification script (\texttt{python3 scripts/verify.py}) rebuilds all twelve modules from a clean state, checks all $32$ audited declarations against Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and replays both individual modules and the umbrella environment into a fresh Lean kernel.
+An automated verification script (\texttt{python3 scripts/verify.py}) rebuilds all thirteen modules from a clean state, checks all $35$ audited declarations against Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and replays both individual modules and the umbrella environment into a fresh Lean kernel.
 
-Although Theorem~\ref{thm:fibres} is asymptotic in $q$, the failure of small fixed palettes occurs already at tiny moduli. For $q = 5$, the unit group $(\Z/25\Z)^\times$ has $20$ elements and $5x + y - 11z \equiv 0 \pmod{25}$ admits $240$ unordered pairwise-distinct solution triples; encoding $3$-colourability produces a SAT instance with $60$ variables and $740$ clauses whose unsatisfiability is certified by a replayable DRAT proof. Similarly, for $q = 8$, the $48$ residues modulo $64$ not divisible by $4$ yield $1{,}776$ unordered pairwise-distinct solution triples of $8x + y - 17z \equiv 0 \pmod{64}$, and the resulting $3$-colouring SAT instance ($144$ variables, $5{,}376$ clauses) likewise admits a verified DRAT refutation. All Lean source files, verification logs, Python checks, and DRAT certificates are archived alongside this preprint on GitHub and Zenodo.
+Although Theorem~\ref{thm:fibres} is asymptotic in $q$, the failure of small fixed palettes occurs already at tiny moduli. For $q = 5$, the unit group $(\Z/25\Z)^\times$ has $20$ elements and $5x + y - 11z \equiv 0 \pmod{25}$ admits $240$ unordered pairwise-distinct solution triples; encoding $3$-colourability produces a SAT instance with $60$ variables and $740$ clauses whose unsatisfiability is certified by a replayable DRAT proof. Similarly, for $q = 8$, the $48$ residues modulo $64$ not divisible by $4$ yield $1{,}776$ unordered pairwise-distinct solution triples of $8x + y - 17z \equiv 0 \pmod{64}$, and the resulting $3$-colouring SAT instance ($144$ variables, $5{,}376$ clauses) likewise admits a verified DRAT refutation. The \href{https://github.com/zxcipo753/modular-rado-counterexamples}{source repository} and the \href{https://doi.org/10.5281/zenodo.24777210}{versioned archive} include the Lean files, the verification logs, Python checks and both DRAT certificates.
 
 \section*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested the distinct-unit four-variable strengthening and coordinate injectivity, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the mathematical construction, literature and source-version verification, computational checks, Lean~4 formalization, and initial drafting; Google Gemini assisted with verification review and manuscript editing.
+Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean~4 formalization and drafting. Google Gemini assisted with verification review and manuscript editing.
 
-\begin{thebibliography}{4}
+\begin{thebibliography}{6}
+
+\bibitem{Buf26}
+\texttt{bufoproover}, Lean disproof of Mili\'cevi\'c's dyadic conjecture,
+\emph{Open Math Agents}, \href{https://github.com/lefttosolve2/open-math-agents/pull/185601}{pull request 185601}, opened 2 December 2026 at 23:20 UTC.
+See the \href{https://github.com/bufoproover/open-math-agents/blob/e3a4bf6bfe02920959003444001d9f7e89b07a95/proofs/Green21.green_21.variants.milicevic.lean\#L41}{coefficient row} and the \href{https://github.com/bufoproover/open-math-agents/blob/e3a4bf6bfe02920959003444001d9f7e89b07a95/proofs/Green21.green_21.variants.milicevic.lean\#L102}{four-point identity} at commit \texttt{e3a4bf6b}.
 
 \bibitem{FK06}
 J.~Fox and D.~J.~Kleitman,
@@ -343,6 +358,10 @@ R.~Rado,
 \emph{Studien zur Kombinatorik},
 Math. Z. \textbf{36} (1933), 424--470,
 \href{https://doi.org/10.1007/BF01188632}{doi:10.1007/BF01188632}.
+
+\bibitem{Uyg26}
+E.~Uygun, \emph{Resolution of Rado's Boundedness Conjecture via the 2-Adic Mili\'cevi\'c Variant}, preprint, 26 April 2026, Theorem~1,
+\href{https://doi.org/10.5281/zenodo.19781581}{Zenodo 19781581}.
 
 \end{thebibliography}
 

@@ -130,4 +130,14 @@ theorem three_depth {m : ℕ} (hm : 2 ≤ m) : MaxDepth (2*m) (m+1) (threeRow (2
 theorem four_depth {m : ℕ} (hm : 2 ≤ m) : MaxDepth (2*m) (m+1) (fourRow (2^m)) :=
   depth hm four_profiles four_witness
 
+theorem ramsey_subsums {p : ℕ} (hp : 4 ≤ p) :
+    NoZeroSubsum (p^2) (![1,1,-1-(p:ℤ)]) := by
+  let f : Fin 3 → ℤ × ℤ := ![(1,0),(1,0),(-1,-1)]
+  have hf : profiles f := by decide +revert
+  have hrow : (fun i => specialize p (f i)) = ![1,1,-1-(p:ℤ)] := by
+    funext i
+    fin_cases i <;> simp [f,specialize]
+    ring
+  exact hrow ▸ subsums hp hf
+
 end ModularFibers

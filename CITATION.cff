@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the versioned preprint."
+title: "Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture"
+version: "v1.1.0"
+date-released: 2026-12-03
+doi: "10.5281/zenodo.24777210"
+url: "https://github.com/zxcipo753/modular-rado-counterexamples"
+authors: &authors
+  - family-names: Wu
+    given-names: Peiwei
+    affiliation: The University of Melbourne
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    affiliation: The University of Melbourne
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+preferred-citation:
+  type: unpublished
+  authors: *authors
+  title: "Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture"
+  year: 2026
+  version: "v1.1.0"
+  doi: "10.5281/zenodo.24777210"
+  publisher:
+    name: Zenodo

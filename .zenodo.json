@@ -1,11 +1,12 @@
 {
-  "title": "Counterexamples to two modular versions of Rado's boundedness conjecture",
+  "title": "Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliation": "The University of Melbourne"
     },
     {
       "name": "Peng, Qian",
@@ -13,9 +14,9 @@
       "affiliation": "The University of Melbourne"
     }
   ],
-  "description": "<p>For every fixed number of colours, we construct monochromatic solutions with pairwise distinct coordinates that disprove two modular versions of Rado's boundedness conjecture. Over the units modulo the square of every sufficiently large prime, a three-variable equation has no vanishing nonempty coefficient subsum and still forces a monochromatic solution. Over the rings of integers modulo powers of two, the same family forces every coordinate of a solution outside the subgroup prescribed by the dyadic conjecture. A four-variable construction gives both counterexamples with four distinct unit coefficients. A finite Fourier argument on coloured fibres yields the two families. The archive includes the English paper, Lean 4 proofs, verification logs and two finite certificates.</p><p><b>Author contributions and use of AI.</b> Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested the distinct-unit four-variable strengthening and coordinate injectivity, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the mathematical construction, literature and source-version verification, computational checks, Lean 4 formalization, and initial drafting; Google Gemini assisted with verification review and manuscript editing.</p><p>Source code and verification instructions: <a href=\"https://github.com/zxcipo753/modular-rado-counterexamples\">https://github.com/zxcipo753/modular-rado-counterexamples</a>.</p>",
+  "description": "<p>For any fixed number of colours and every sufficiently large prime p, we construct a four-variable equation modulo p² with four pairwise distinct unit coefficients and no zero nonempty coefficient subsum. Every colouring of the units with that palette forces a monochromatic solution with four pairwise distinct coordinates. A difference-set theorem for coloured fibres over finite cyclic groups gives this example, a ternary example with one nonunit coefficient, and dyadic examples in which each colouring admits a solution with every coordinate outside the prescribed subgroup.</p><p>An earlier public Lean submission by bufoproover proves Milićević’s dyadic conjecture false. We give the prime-square unit consequence of its Ramsey construction and verify that consequence in Lean. Uygun’s April 2026 Theorem 1 states a bound depending on the dyadic subsum depth, which can grow at fixed arity. The integer boundedness conjecture and Green’s prime-field question remain open. <a href=\"https://github.com/lefttosolve2/open-math-agents/pull/185601\">Earlier public submission</a>. <a href=\"https://doi.org/10.5281/zenodo.19781581\">April preprint</a>.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean 4 formalization and drafting. Google Gemini assisted with verification review and manuscript editing.</p><p><a href=\"https://github.com/zxcipo753/modular-rado-counterexamples\">Source repository and verification instructions</a>.</p>",
   "publication_date": "2026-12-03",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "license": "cc-by-4.0",
   "keywords": [
     "arithmetic Ramsey theory",
@@ -26,5 +27,5 @@
     "Lean 4"
   ],
   "language": "eng",
-  "doi": "10.5281/zenodo.24776931"
+  "doi": "10.5281/zenodo.24777210"
 }

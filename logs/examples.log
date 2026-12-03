@@ -11,3 +11,4 @@ q=8, variables=144, clauses=5376, DRAT VERIFIED
 504 moduli: unit coefficients, distinct residues and all 15 subsums checked
 1952 ordered ternary solutions modulo 64; 124928 shifts exhaustively checked
 1800 planted colour-word trials checked with 1–4 colours, including wraparound
+888 ordered five-element subsets checked over 6 prime squares

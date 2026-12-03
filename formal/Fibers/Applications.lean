@@ -41,7 +41,7 @@ private theorem uniform_four {R : ℕ} (hr : 0<R) : UniformRows R fourRow := by
 private theorem low_val {q : ℕ} [NeZero q] (x : Sq q) : low q x = (x.val : G q) := by
   exact ZMod.cast_eq_val x
 
-private theorem on_units {p k R : ℕ} (hp : p.Prime) (hr : 0<R) (a : Fin k → ℤ)
+theorem on_units {p k R : ℕ} (hp : p.Prime) (hr : 0<R) (a : Fin k → ℤ)
     (h : MonoOn R ({0} : Finset (G p)) a) : ForcesUnits (p^2) R a := by
   classical
   have : NeZero p := ⟨hp.ne_zero⟩
