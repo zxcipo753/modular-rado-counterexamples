@@ -2,7 +2,7 @@
 
 Peiwei Wu ([ORCID 0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)) and Qian Peng ([ORCID 0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)). Corresponding author: <qianpeng@student.unimelb.edu.au>.
 
-**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.2.0. [Zenodo Concept DOI (latest)](https://doi.org/10.5281/zenodo.24776930) · [First public version (v1.0.0)](https://doi.org/10.5281/zenodo.24776931).
+**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.2.0. [Zenodo version DOI (v1.2.0)](https://doi.org/10.5281/zenodo.24834026) · [Concept DOI (latest)](https://doi.org/10.5281/zenodo.24776930) · [First public version (v1.0.0)](https://doi.org/10.5281/zenodo.24776931).
 
 For every fixed number of colours $R \ge 1$ and every sufficiently large prime $p$, the four-variable equation
 $$(1+4p)x_1 - (1+3p)x_2 + x_3 - (1+2p)x_4 \equiv 0 \pmod{p^2}$$
