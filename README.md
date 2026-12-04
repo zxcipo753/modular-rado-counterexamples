@@ -1,14 +1,14 @@
 # Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture
 
-Peiwei Wu and Qian Peng. Correspondence to Qian Peng (The University of Melbourne), <qianpeng@student.unimelb.edu.au>.
+Peiwei Wu ([ORCID 0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)) and Qian Peng ([ORCID 0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)). Corresponding author: <qianpeng@student.unimelb.edu.au>.
 
-**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.1.1. [Zenodo version DOI](https://doi.org/10.5281/zenodo.24780096) · [First public version](https://doi.org/10.5281/zenodo.24776931).
+**Cite this version.** Peiwei Wu and Qian Peng (2026), *Coloured fibres and counterexamples to the Fox–Kleitman prime-power conjecture*, v1.2.0. [Zenodo Concept DOI (latest)](https://doi.org/10.5281/zenodo.24776930) · [First public version (v1.0.0)](https://doi.org/10.5281/zenodo.24776931).
 
-For every fixed palette, the row `(q, 1, -1-2q)` forces a solution with pairwise distinct coordinates modulo `q²`. For all sufficiently large primes `q`, the variables can be taken in the unit group. For `q = 2^m` and all sufficiently large `m`, every coordinate can be taken outside the multiples of `2^(m-1)`, and the maximal subsum depth is exactly `m+1`. The row `(1+4q, -1-3q, 1, -1-2q)` gives both conclusions with four distinct unit coefficients and four pairwise distinct coordinates. See the [paper](paper/manuscript.pdf) and [editable LaTeX](paper/manuscript.tex).
+For every fixed number of colours $R \ge 1$ and every sufficiently large prime $p$, the four-variable equation
+$$(1+4p)x_1 - (1+3p)x_2 + x_3 - (1+2p)x_4 \equiv 0 \pmod{p^2}$$
+has four pairwise distinct unit coefficients modulo $p^2$ and no vanishing nonempty coefficient subsum, yet every $R$-colouring of $(\mathbb{Z}/p^2\mathbb{Z})^\times$ forces a monochromatic solution with four pairwise distinct coordinates. This lifts a three-variable family $(q, 1, -1-2q)$ modulo $q^2$, derived via finite Fourier analysis from a difference-set theorem for coloured fibres over $\mathbb{Z}/q\mathbb{Z}$ outside a small exceptional set. Over $\mathbb{Z}/2^{2m}\mathbb{Z}$, both families force pairwise distinct monochromatic coordinates outside $2^{m-1}\mathbb{Z}/2^{2m}\mathbb{Z}$ at maximal subsum depth $d = m+1$. See the [compiled paper](paper/manuscript.pdf), [LaTeX source](paper/manuscript.tex), and [Markdown text](paper/manuscript.md).
 
-The prime-power formulation appears in §6.3 of Fox's public author manuscript. Milićević's formulation appears in §11 of the 2023 problem collection. The source note distinguishes the journal record, the author manuscript, and Green's prime-field question. [Source verification](logs/source-check.md)
-
-The earlier [dyadic Lean disproof by bufoproover](https://github.com/lefttosolve2/open-math-agents/pull/185601) uses two equal coefficients. Its four-point construction also gives a short prime-square unit counterexample. Section 1 spells out that deduction. The fibre theorem supplies the two explicit families above. Uygun’s [Theorem 1](https://doi.org/10.5281/zenodo.19781581) bounds the palette in terms of the subsum depth, which grows in these examples. Green’s prime-field question and the integer conjecture remain open.
+**Relation to prior and concurrent work.** The prime-power formulation appears in §6.3 (p. 13) of Fox and Kleitman's public author manuscript, and Milićević recalls it immediately before Conjecture 11.1 in §11 (p. 23) of the 2023 problem collection ([source verification](logs/source-check.md)). An earlier public Lean proof by [`bufoproover`](https://github.com/lefttosolve2/open-math-agents/pull/185601) disproves Milićević's dyadic conjecture using the repeated-coefficient row $(1,1,-1-2^h)$; its four-point Ramsey identity also implies a three-variable prime-square unit counterexample for $(1,1,-1-p)$ (Proposition 1.3 and `ramsey_prime_units`), whereas Theorem 1.2 here enforces four pairwise distinct unit coefficients and distinct coordinates. Uygun's [April 2026 Theorem 1](https://doi.org/10.5281/zenodo.19781581) establishes a dyadic bound $1 + (d+1)2^d$ depending on the subsum depth $d$, which grows unboundedly as $d = m+1$ at fixed arity. Green's prime-field question over $\mathbb{F}_p^\times$ (Problem 21) and Rado's integer boundedness conjecture for $k \ge 4$ remain open.
 
 ## Formal statements
 
@@ -16,18 +16,18 @@ The earlier [dyadic Lean disproof by bufoproover](https://github.com/lefttosolve
 | --- | --- |
 | Orthogonality, inversion and Parseval on arbitrary finite cyclic groups | [Fourier.lean](formal/Fibers/Fourier.lean), [Transforms.lean](formal/Fibers/Transforms.lean) |
 | Shift bound, finite arc partition and translation averaging | [Arcs.lean](formal/Fibers/Arcs.lean), [Counts.lean](formal/Fibers/Counts.lean), [Packing.lean](formal/Fibers/Packing.lean) |
-| Fibre lemma on the specified domain with the kernel bound | [colored_fibres](formal/Fibers/Grid.lean) |
+| Coloured-fibre theorem on $(G \setminus E) \times G$ with kernel bound | [colored_fibres](formal/Fibers/Grid.lean) |
 | Exact rows, nonzero subsums, unit coefficients and maximal dyadic depth | [Rows.lean](formal/Fibers/Rows.lean) |
-| Three distinct coordinates and the four-coordinate word lift | [Digits.lean](formal/Fibers/Digits.lean), [Lifting.lean](formal/Fibers/Lifting.lean) |
-| Uniform results for all sufficiently large parameters and explicit existential counterexamples | [Applications.lean](formal/Fibers/Applications.lean) |
-| Original fixed-arity statements, reduction of depth to the finite ring, and their four literal negations | [Conjectures.lean](formal/Fibers/Conjectures.lean) |
-| Finite Ramsey configuration and the prime-square deduction from the earlier four-point construction | [RamseyComparison.lean](formal/Fibers/RamseyComparison.lean) |
+| Three distinct coordinates and the four-coordinate shift-word lift | [Digits.lean](formal/Fibers/Digits.lean), [Lifting.lean](formal/Fibers/Lifting.lean) |
+| Uniform asymptotic theorems for prime squares and dyadic squares | [Applications.lean](formal/Fibers/Applications.lean) |
+| Fixed-arity statements, residue-ring depth equivalence and literal negations | [Conjectures.lean](formal/Fibers/Conjectures.lean) |
+| Finite Ramsey bound and prime-square deduction from the earlier construction | [RamseyComparison.lean](formal/Fibers/RamseyComparison.lean) |
 
-The names `not_fox_kleitman_three`, `not_milicevic_three`, `not_fox_kleitman_four` and `not_milicevic_four` all belong to the namespace `ModularFibers`. The stronger coordinate, coefficient and quantifier information is retained in `prime_three_eventually`, `dyadic_three_eventually`, `prime_four_eventually` and `dyadic_four_eventually`.
+The declarations `not_fox_kleitman_three`, `not_milicevic_three`, `not_fox_kleitman_four`, and `not_milicevic_four` reside in namespace `ModularFibers`, alongside the stronger coordinate-distinct and coefficient-distinct theorems `prime_three_eventually`, `dyadic_three_eventually`, `prime_four_eventually`, and `dyadic_four_eventually`.
 
 ## Reproduction
 
-The project pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. With Elan installed, fetch the pinned dependencies and their compiled Mathlib cache on a fresh machine. Run from the extracted project directory.
+The formalization pins Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. With Elan installed, fetch the Mathlib cache and run the verification suite from the project root:
 
 ```sh
 cd formal
@@ -36,9 +36,9 @@ cd ..
 python3 scripts/verify.py
 ```
 
-The verification script cleans this project's build products, compiles its 13 modules, checks every entry from the 35-declaration axiom report, and runs the Lean kernel checker twice. The first replay covers the project declarations module by module. The second replays the umbrella module and imported declarations into a fresh environment. Source hashes identify the exact files checked. [Build log](logs/build.log) · [Axiom report](logs/axioms.log) · [Module replay](logs/kernel-replay.log) · [Fresh replay](logs/kernel-fresh.log) · [Verification and hashes](logs/verification.txt)
+The verification script cleans build products, compiles all 13 modules, audits all 35 declarations in `Audit.lean` against Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and runs `leanchecker` module-by-module as well as `--fresh` on the umbrella module ([build log](logs/build.log) · [axiom report](logs/axioms.log) · [module replay](logs/kernel-replay.log) · [fresh replay](logs/kernel-fresh.log) · [hashes](logs/verification.txt)).
 
-The independent finite checks use Python 3.10 or later. To replay the two archived three-colour refutations, supply a compiled `drat-trim`. The checker used for the recorded run was commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`. Only regeneration of a new certificate with `--generate` requires the optional Python package `python-sat`. [Checker source](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) · [Recorded outputs](logs/examples.log)
+The Python checks require Python 3.10+. Replaying the two archived 3-colour SAT/DRAT certificates uses [`drat-trim`](https://github.com/marijnheule/drat-trim/tree/2e3b2dc0ecf938addbd779d42877b6ed69d9a985) (only `--generate` requires `python-sat`; see [recorded outputs](logs/examples.log)):
 
 ```sh
 python3 check_fibers.py --checker /path/to/drat-trim
@@ -46,7 +46,7 @@ python3 scripts/check_units.py
 python3 scripts/check_ramsey_faces.py
 ```
 
-Build the manuscript directly from the revised LaTeX source with Tectonic.
+Compile the manuscript to PDF with Tectonic:
 
 ```sh
 tectonic paper/manuscript.tex
@@ -54,4 +54,4 @@ tectonic paper/manuscript.tex
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean 4 formalization and drafting. Google Gemini assisted with verification review and manuscript editing.
+Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean 4 formalization, and drafting. Google Gemini assisted with verification review and manuscript editing.

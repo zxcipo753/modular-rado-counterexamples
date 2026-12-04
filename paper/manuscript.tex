@@ -8,6 +8,8 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
 \pagestyle{plain}
@@ -35,14 +37,15 @@
 \newcommand{\1}{\mathbf{1}}
 
 \title{\textbf{Coloured fibres and counterexamples to the\\ Fox--Kleitman prime-power conjecture}}
-\author{Peiwei Wu \qquad Qian Peng\thanks{The University of Melbourne. Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{Version 1.1.1 $\cdot$ 3 December 2026}
+\author{Peiwei Wu\thanks{ORCID: \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.} \qquad
+Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}. ORCID: \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}}
+\date{Version 1.2.0 $\cdot$ 5 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Fox and Kleitman asked whether a bounded number of colours, depending only on the number of variables of a homogeneous linear equation, suffices to avoid monochromatic solutions among the units modulo a prime power whenever every nonempty coefficient subsum is nonzero. For every fixed number of colours $R$ and every sufficiently large prime $p$, we construct an equation modulo $p^2$ with four pairwise distinct unit coefficients for which every $R$-colouring of $(\Z/p^2\Z)^\times$ admits a monochromatic solution with four pairwise distinct coordinates. The same mechanism yields a three-variable counterexample and also forces solutions avoiding the divisibility threshold in Mili\'cevi\'c's dyadic conjecture. Both families follow from a difference-set theorem for coloured fibres over finite cyclic groups with a small exceptional set, proved via finite Fourier analysis. For comparison, we also record the prime-square consequence of an earlier dyadic Ramsey construction of \texttt{bufoproover}. All main results, including the literal fixed-arity refutations, have been formally verified in Lean~4.
+Fox and Kleitman conjectured that a number of colours $K(k)$ depending only on the number of variables suffices to avoid monochromatic solutions in $(\Z/P\Z)^\times$ to any $k$-variable homogeneous linear equation modulo a prime power $P$ whose nonempty coefficient subsums are all nonzero. Mili\'cevi\'c posed an analogous dyadic threshold conjecture over $\Z/2^r\Z$. Using finite Fourier analysis, we prove a difference-set theorem for coloured fibres over $\Z/q\Z$ outside a small exceptional set. For every $R \ge 1$ and sufficiently large prime $p$, this yields a three-variable counterexample modulo $p^2$ and, by shift-word lifting, a four-variable equation modulo $p^2$ with four pairwise distinct unit coefficients and no vanishing nonempty subsum such that every $R$-colouring of $(\Z/p^2\Z)^\times$ forces a monochromatic solution with four pairwise distinct coordinates. Over $\Z/2^{2m}\Z$, both families force pairwise distinct monochromatic coordinates outside $2^{m-1}\Z/2^{2m}\Z$ at maximal subsum depth $d = m+1$, consistent with Uygun's depth-dependent dyadic bound $1 + (d+1)2^d$. We also record the three-variable prime-square counterexample with repeated coefficients $(1,1,-1-p)$ implied by \texttt{bufoproover}'s earlier dyadic Ramsey construction. All main theorems are formally verified in Lean~4.
 \end{abstract}
 
 \medskip
@@ -52,19 +55,19 @@ Fox and Kleitman asked whether a bounded number of colours, depending only on th
 
 \section{Introduction}\label{sec:intro}
 
-A homogeneous linear equation $a_1 x_1 + \dots + a_k x_k = 0$ with nonzero integer coefficients is partition regular over the positive integers---meaning that every finite colouring of $\mathbb{N}$ yields a monochromatic solution---if and only if some nonempty subset of the coefficients sums to zero \cite{Rado33}. Rado's boundedness conjecture asks for a uniform quantitative converse: does there exist a constant $K(k)$, depending only on the number of variables $k$, such that every $k$-variable equation failing Rado's criterion can be avoided by a $K(k)$-colouring of $\mathbb{N}$? While the conjecture remains open for $k \ge 4$, Fox and Kleitman \cite{FK06} established the three-variable case by passing to a suitable prime-power modulus in order to eliminate one variable.
+A homogeneous linear equation $a_1 x_1 + \dots + a_k x_k = 0$ with nonzero integer coefficients is partition regular over $\mathbb{N}$---meaning that every finite colouring of $\mathbb{N}$ admits a monochromatic solution---if and only if some nonempty subset of the coefficients sums to zero \cite{Rado33}. Rado's boundedness conjecture asks for a uniform quantitative converse: does there exist $K(k)$, depending only on the number of variables $k$, such that every $k$-variable equation failing Rado's criterion is avoided by some $K(k)$-colouring of $\mathbb{N}$? While open for $k \ge 4$, the three-variable case was resolved by Fox and Kleitman \cite{FK06} using $p$-adic valuations and colourings of prime-power unit groups.
 
-Motivated by that reduction, two modular analogues of Rado's boundedness conjecture have been proposed in the literature.
+Motivated by this reduction, two modular analogues of Rado's boundedness conjecture were proposed:
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=0.35em]
-  \item \emph{Prime-power units (Fox and Kleitman \cite[\S 6.3, Conjecture~5]{FK06}).} Does there exist $K(k)$ such that for every prime power $P = p^j$ and every coefficient vector $(a_1,\dots,a_k) \in \Z^k$ whose nonempty subsums are all nonzero modulo $P$, the unit group $(\Z/P\Z)^\times$ can be $K(k)$-coloured without a monochromatic solution to $\sum_{i=1}^k a_i x_i \equiv 0 \pmod P$?
+  \item \emph{Prime-power units (Fox and Kleitman \cite[\S 6.3, Conjecture~5]{FK06}).} Does there exist $K(k)$ such that for every prime power $P = p^j$ and every coefficient vector $(a_1,\dots,a_k) \in \Z^k$ whose nonempty subsums are all nonzero modulo $P$, the unit group $(\Z/P\Z)^\times$ admits a $K(k)$-colouring with no monochromatic solution to $\sum_{i=1}^k a_i x_i \equiv 0 \pmod P$?
   \item \emph{Dyadic rings (Mili\'cevi\'c \cite[Conjecture~11.1]{Mil23}).} Given $r \ge 1$ and coefficients $a_1,\dots,a_k \in \Z/2^r\Z$, let $d \in [0,r]$ be the largest integer such that some nonempty subsum of $a_1,\dots,a_k$ vanishes modulo $2^d$. Does there exist $K(k)$ such that $\Z/2^r\Z$ admits a $K(k)$-colouring in which every coordinate of every monochromatic solution to $\sum_{i=1}^k a_i x_i = 0$ is divisible by $2^{r-d}$?
 \end{enumerate}
-Note that for $0 \le e \le r$, divisibility by $2^e$ is well defined on residue classes in $\Z/2^r\Z$.
+For $0 \le e \le r$, divisibility by $2^e$ is well defined on residue classes in $\Z/2^r\Z$.
 
-An earlier public Lean proof by \texttt{bufoproover} \cite{Buf26} refutes Mili\'cevi\'c's dyadic conjecture using the coefficient vector $(1,1,-1-2^h)$; as we note in Proposition~\ref{prop:ramsey}, its four-point identity also implies a three-variable prime-square counterexample to Fox and Kleitman's conjecture. Here we introduce a distinct Fourier-analytic method based on a difference-set theorem for coloured fibres over cyclic groups whose target translates vary with the fibre (Theorem~\ref{thm:fibres}). This yields a three-variable counterexample with a base-divisible coefficient (Theorem~\ref{thm:three}) and lifts directly to a four-variable equation whose four coefficients are pairwise distinct units modulo $q^2$ (Theorem~\ref{thm:four}).
+An earlier public Lean proof by \texttt{bufoproover} \cite{Buf26} refutes Mili\'cevi\'c's dyadic conjecture via the coefficient vector $(1,1,-1-2^h)$; as Proposition~\ref{prop:ramsey} shows, its four-point identity also yields a three-variable prime-square counterexample to Fox and Kleitman's conjecture with a repeated coefficient. We introduce an independent Fourier-analytic approach via a difference-set theorem for coloured fibres over cyclic groups with fibre-dependent target translates (Theorem~\ref{thm:fibres}). This produces a three-variable counterexample with one base-divisible coefficient (Theorem~\ref{thm:three}) and lifts along $q$-cosets to a four-variable equation whose coefficients are pairwise distinct units modulo $q^2$ (Theorem~\ref{thm:four}).
 
 \begin{theorem}\label{thm:three}
-Fix an integer $R \ge 1$ and consider the three-variable coefficient vector
+Fix an integer $R \ge 1$ and set
 \[
   a(q) = (q,\, 1,\, -1 - 2q).
 \]
@@ -73,59 +76,59 @@ Fix an integer $R \ge 1$ and consider the three-variable coefficient vector
   \[
     px + y - (1+2p)z \equiv 0 \pmod{p^2}.
   \]
-  \item For every sufficiently large integer $m$ and $q = 2^m$, the maximal dyadic subsum depth of $a(q)$ modulo $2^{2m}$ is $d = m+1$, yet every $R$-colouring of $\Z/2^{2m}\Z$ contains a monochromatic solution $(x,y,z)$ to $qx + y - (1+2q)z \equiv 0 \pmod{2^{2m}}$ with pairwise distinct coordinates, none of which is divisible by $2^{m-1}$.
+  \item For every sufficiently large integer $m$ and $q = 2^m$, the maximal dyadic subsum depth of $a(q)$ modulo $2^{2m}$ is $d = m+1$, yet every $R$-colouring of $\Z/2^{2m}\Z$ contains a monochromatic solution $(x,y,z)$ to $qx + y - (1+2q)z \equiv 0 \pmod{2^{2m}}$ with pairwise distinct coordinates, none divisible by $2^{m-1}$.
 \end{enumerate}
 \end{theorem}
 
-While Fox and Kleitman's unit condition constrains only the variables, the first entry of $a(q)$ is a zero-divisor modulo $q^2$. Our second theorem removes this feature as well, requiring all four coefficients to be pairwise distinct units modulo $q^2$ while retaining pairwise distinct solution coordinates.
+In Theorem~\ref{thm:three}, the first entry of $a(q)$ is a zero-divisor modulo $q^2$, which is permissible since Fox and Kleitman's unit restriction applies only to the variables. Theorem~\ref{thm:four} removes this feature as well: all four coefficients are pairwise distinct units modulo $q^2$ (hence also distinct integers), and the forced monochromatic solutions retain four pairwise distinct coordinates.
 
 \begin{theorem}\label{thm:four}
-Fix an integer $R \ge 1$ and consider the four-variable coefficient vector
+Fix an integer $R \ge 1$ and set
 \[
   a'(q) = (1 + 4q,\, -1 - 3q,\, 1,\, -1 - 2q).
 \]
-For every $q \ge 8$, the four entries of $a'(q)$ are pairwise distinct units modulo $q^2$, all fifteen nonempty subsums are nonzero modulo $q^2$, and when $q = 2^m$ ($m \ge 3$) the maximal dyadic subsum depth modulo $2^{2m}$ is again $d = m+1$. Moreover:
+For every $q \ge 8$, the four entries of $a'(q)$ are pairwise distinct units modulo $q^2$, all fifteen nonempty subsums are nonzero modulo $q^2$, and when $q = 2^m$ ($m \ge 3$) the maximal dyadic subsum depth modulo $2^{2m}$ is $d = m+1$. Then:
 \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.3em]
   \item For every sufficiently large prime $p$, every $R$-colouring of $(\Z/p^2\Z)^\times$ yields a monochromatic solution $x = (x_1,x_2,x_3,x_4)$ to $a'(p) \cdot x \equiv 0 \pmod{p^2}$ with pairwise distinct coordinates.
-  \item For every sufficiently large integer $m$ and $q = 2^m$, every $R$-colouring of $\Z/2^{2m}\Z$ yields a monochromatic solution $x = (x_1,x_2,x_3,x_4)$ to $a'(q) \cdot x \equiv 0 \pmod{2^{2m}}$ with pairwise distinct coordinates, none of which is divisible by $2^{m-1}$.
+  \item For every sufficiently large integer $m$ and $q = 2^m$, every $R$-colouring of $\Z/2^{2m}\Z$ yields a monochromatic solution $x = (x_1,x_2,x_3,x_4)$ to $a'(q) \cdot x \equiv 0 \pmod{2^{2m}}$ with pairwise distinct coordinates, none divisible by $2^{m-1}$.
 \end{enumerate}
 \end{theorem}
 
-For completeness, we record how the four-point Ramsey identity from \cite{Buf26} transfers from the dyadic setting to prime-square units.
+For comparison, we record how the four-point Ramsey identity from \cite{Buf26} transfers to prime-square units.
 
 \begin{proposition}[Ramsey construction on prime-square units]\label{prop:ramsey}
 For every integer $R \ge 1$ and every sufficiently large prime $p$, all seven nonempty subsums of $(1, 1, -1-p)$ are nonzero modulo $p^2$, yet every $R$-colouring of $(\Z/p^2\Z)^\times$ contains pairwise distinct monochromatic $x,y,z$ satisfying $x + y - (1+p)z \equiv 0 \pmod{p^2}$.
 \end{proposition}
 
 \begin{proof}
-By hypergraph Ramsey's theorem, choose $N$ so large that every $R$-colouring of the $4$-element subsets of an $N$-element set admits a monochromatic $5$-element subset. Let $S = \{2^j : 0 \le j < N\}$ and take any prime $p > 2^N$. Given an $R$-colouring of $(\Z/p^2\Z)^\times$, colour each increasing quadruple $a < b < c < e$ in $S$ by the colour of
+By hypergraph Ramsey's theorem, choose $N \ge 5$ so that every $R$-colouring of the $4$-element subsets of an $N$-element set admits a monochromatic $5$-element subset. Let $S = \{2^j : 0 \le j < N\}$ and take any prime $p > 2^N$. Given an $R$-colouring of $(\Z/p^2\Z)^\times$, assign to each increasing quadruple $a < b < c < e$ in $S$ the colour of
 \[
   F(a,b,c,e) = c - b + p(e - a) \pmod{p^2};
 \]
-since $0 < c - b < p$, every such residue is a unit modulo $p^2$. On a homogeneous $5$-tuple $a < b < m < c < e$ in $S$, set
+since $0 < c - b < p$, every such residue lies in $(\Z/p^2\Z)^\times$. On a monochromatic $5$-tuple $a < b < m < c < e$ in $S$, set
 \[
   x = F(a,b,m,c), \qquad y = F(b,m,c,e), \qquad z = F(a,b,c,e).
 \]
-Direct expansion gives $x + y - (1+p)z = -p^2(e - a) \equiv 0 \pmod{p^2}$. Because $c \ge 2m$, the low digits satisfy $0 < m - b < c - m < c - b < p$, so $x, y, z$ are pairwise distinct monochromatic units. Finally, the seven nonempty subsums of $(1,1,-1-p)$ are $1, 1, -1-p, 2, -p, -p, 1-p$, all of which are nonzero modulo $p^2$ for $p \ge 3$.
+Expanding gives $x + y - (1+p)z = -p^2(e - a) \equiv 0 \pmod{p^2}$. Since $c \ge 2m$, the low digits satisfy $0 < m - b < c - m < c - b < p$, so $x, y, z$ are pairwise distinct monochromatic units. The seven nonempty subsums of $(1,1,-1-p)$ are $1, 1, -1-p, 2, -p, -p, 1-p$, all nonzero modulo $p^2$ for $p \ge 3$.
 \end{proof}
 
 \begin{remark}[Scope and related work]\label{rem:scope}
-Conjecture~5 is stated on p.~13 of Fox and Kleitman's public author manuscript \cite{FK06}, and Mili\'cevi\'c recalls this unit-domain formulation immediately before his dyadic conjecture \cite[p.~23]{Mil23}. A related preprint of Uygun \cite[Theorem~1]{Uyg26} states a dyadic colouring bound of $1 + (d+1)2^d$ for $d < r$; this is compatible with Theorems~\ref{thm:three} and~\ref{thm:four}, where $d = m+1$ grows with $m$ at fixed arity. Notice also that Proposition~\ref{prop:ramsey} uses a repeated coefficient $(1,1,-1-p)$, whereas Theorem~\ref{thm:four} enforces four pairwise distinct unit coefficients. Finally, Green's prime-modulus question over $\F_p^\times$ \cite[Problem~21, pp.~13--14]{Green} and Rado's integer boundedness conjecture for $k \ge 4$ remain open: upon reduction modulo $p$, the first entry of $a(p)$ vanishes and $a'(p)$ has the vanishing subsum $(1+4p)+(-1-3p)$.
+Conjecture~5 appears on p.~13 of Fox and Kleitman's public author manuscript \cite{FK06}, and Mili\'cevi\'c recalls this unit-domain formulation immediately before his dyadic conjecture \cite[p.~23]{Mil23}. Uygun's preprint \cite[Theorem~1]{Uyg26} establishes a dyadic colouring bound of $1 + (d+1)2^d$ for $d < r$; because this bound grows with the maximal subsum depth $d$ rather than depending solely on the arity $k$, it is consistent with Theorems~\ref{thm:three} and~\ref{thm:four}, where $d = m+1$ grows with $m$ at fixed arity. Proposition~\ref{prop:ramsey} relies on a repeated coefficient $(1,1,-1-p)$, whereas Theorem~\ref{thm:four} enforces four pairwise distinct unit coefficients. Finally, Green's prime-modulus problem over $\F_p^\times$ \cite[Problem~21, pp.~13--14]{Green} and Rado's integer boundedness conjecture for $k \ge 4$ remain open: modulo $p$, the first entry of $a(p)$ vanishes, $a'(p)$ has the vanishing subsum $(1+4p)+(-1-3p)$, and $(1,1,-1-p)$ has $1+(-1-p) \equiv 0$.
 \end{remark}
 
 \section{A difference-set lemma for coloured fibres}\label{sec:fibres}
 
-Let $G = \Z/q\Z$. Writing each residue class modulo $q^2$ uniquely in base $q$ as $t + qu$ with $t, u \in \{0,1,\dots,q-1\}$ identifies $\Z/q^2\Z$ with the grid $G \times G$, whose $t$-th fibre consists of all elements sharing the low digit $t$. Substituting
+Let $G = \Z/q\Z$. Writing each residue class modulo $q^2$ uniquely in base $q$ as $t + qu$ with $t, u \in \{0,1,\dots,q-1\}$ identifies $\Z/q^2\Z$ with the grid $G \times G$, whose $t$-th fibre consists of all residues with low digit $t$. Substituting
 \[
   x = s + qb, \qquad y = t + qv, \qquad z = t + qu
 \]
-into $qx + y - (1+2q)z$ cancels the low digits of $y$ and $z$ and yields the exact identity
+into $qx + y - (1+2q)z$ cancels the low digits of $y$ and $z$ and leaves
 \begin{equation}\label{eq:digit-id}
   qx + y - (1+2q)z = q(s + v - u - 2t) + q^2(b - 2u).
 \end{equation}
-Modulo $q^2$, the high digit $b$ of $x$ drops out completely: once we locate two distinct equal-coloured high digits $u, v$ in some fibre $t$ such that the target fibre $s \equiv 2t + u - v \pmod q$ also contains elements of that same colour, every choice of $b$ of that colour in fibre $s$ completes a monochromatic solution. For instance, when $q = 5$, taking $t = 1$, $u = 1$, $v = 0$ gives $y = 1$, $z = 6$, and $s = 3$, so every $x = 3 + 5b$ satisfies $5x + y - 11z \equiv 0 \pmod{25}$.
+Modulo $q^2$, the high digit $b$ of $x$ drops out: once we find two distinct equal-coloured high digits $u, v$ in some fibre $t$ such that the target fibre $s \equiv 2t + u - v \pmod q$ also contains elements of that colour, every choice of $b$ of that colour in fibre $s$ completes a monochromatic solution. For instance, when $q = 5$, taking $t = 1$, $u = 1$, $v = 0$ gives $y = 1$, $z = 6$, and $s = 3$, so $x = 3 + 5b$ satisfies $5x + y - 11z \equiv 0 \pmod{25}$ for every $b$.
 
-An adversarial colouring can attempt to block this either by separating nearby high digits within individual fibres or by omitting the dominant colour of fibre $t$ from the translated target fibre $2t + u - v$. Although the chosen colour class $B_t$ in each fibre $t$ is dense, its difference set $B_t - B_t$ is centred at $0$, whereas the target is shifted by $2t$ while the fibre $B_t$ itself varies arbitrarily with $t$. The following general lemma overcomes this moving-fibre shift uniformly in the modulus $q$.
+An adversarial colouring can try to block \eqref{eq:digit-id} either by spacing out colours within individual fibres or by omitting the dominant colour of fibre $t$ from the translated target fibre $2t + u - v$. Although the dominant colour class $B_t$ in fibre $t$ is dense, its difference set $B_t - B_t$ is centred at $0$, whereas the target shifts by $2t$ as $B_t$ varies arbitrarily with $t$. Theorem~\ref{thm:fibres} overcomes this moving-fibre shift uniformly in $q$.
 
 For $A \subseteq G$, write $\mu(A) = |A|/q$, and let $\E_x$ denote the uniform expectation over $x \in G$.
 
@@ -136,19 +139,123 @@ For every pair of positive integers $R$ and $\Delta$, there exist $\varepsilon >
 \end{equation}
 \end{theorem}
 
-Note that Theorem~\ref{thm:fibres} permits $s = t$; crucially, the parameters $\varepsilon$ and $Q$ depend solely on $R$ and $\Delta$, so the modulus $q$ may be chosen before the colouring.
+Theorem~\ref{thm:fibres} permits $s = t$; since $\varepsilon$ and $Q$ depend only on $R$ and $\Delta$, the modulus $q$ may be chosen independently of the colouring. Figure~\ref{fig:fibres} illustrates the fibre geometry and the two-scale colour-elimination mechanism.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % ---------- Panel (a): Fibre grid ----------
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\small\bfseries] at (3.20, 4.46) {(a) Fibre grid $(G \setminus E) \times G$};
+
+    % Main grid box
+    \draw[thick, black!75] (0.45, 0.78) rectangle (6.05, 4.18);
+
+    % Axis labels
+    \node[rotate=90, font=\scriptsize, black!80] at (0.16, 2.48) {high digit $u \in G$};
+    \node[font=\scriptsize, black!80] at (3.25, 0.25) {low digit $t \in G = \Z/q\Z$};
+
+    % Excluded fibres E
+    \fill[gray!18] (0.45, 0.78) rectangle (0.82, 4.18);
+    \draw[dashed, gray!75] (0.82, 0.78) -- (0.82, 4.18);
+    \node[font=\scriptsize, black!70] at (0.635, 2.48) {$E$};
+    \node[font=\scriptsize, black!65] at (0.635, 0.57) {excl.};
+
+    % Fibre t in A_i
+    \fill[blue!6] (2.02, 0.78) rectangle (2.40, 4.18);
+    \draw[blue!45!black] (2.02, 0.78) rectangle (2.40, 4.18);
+    \fill[blue!18] (2.02, 1.52) rectangle (2.40, 2.22);
+    \fill[blue!18] (2.02, 3.02) rectangle (2.40, 3.82);
+    \draw[blue!55!black] (2.02, 1.52) rectangle (2.40, 2.22);
+    \draw[blue!55!black] (2.02, 3.02) rectangle (2.40, 3.82);
+    \node[font=\scriptsize, blue!65!black] at (2.21, 4.33) {$t \in A_i$};
+    \node[font=\scriptsize, black!80] at (2.21, 0.57) {$t$};
+    \node[font=\scriptsize, blue!70!black] at (2.21, 2.62) {$B_t$};
+
+    % Points (t,u) and (t,v)
+    \fill[blue!65!black] (2.21, 3.42) circle (2.0pt);
+    \fill[blue!65!black] (2.21, 1.87) circle (2.0pt);
+    \node[anchor=east, font=\scriptsize, blue!70!black] at (1.97, 3.42) {$z = t+qu$};
+    \node[anchor=east, font=\scriptsize, blue!70!black] at (1.97, 1.87) {$y = t+qv$};
+
+    % Vertical difference u - v
+    \draw[<->, semithick, blue!60!black] (2.54, 1.87) -- (2.54, 3.42);
+    \node[anchor=west, font=\scriptsize, blue!70!black, align=left] at (2.57, 2.64) {$u-v$\\[-2pt]$\neq 0$};
+
+    % Fibre s in A_i
+    \fill[blue!6] (5.42, 0.78) rectangle (5.80, 4.18);
+    \draw[blue!45!black] (5.42, 0.78) rectangle (5.80, 4.18);
+    \fill[blue!18] (5.42, 2.12) rectangle (5.80, 3.68);
+    \draw[blue!55!black] (5.42, 2.12) rectangle (5.80, 3.68);
+    \node[font=\scriptsize, blue!65!black] at (5.61, 4.33) {$s \in A_i$};
+    \node[font=\scriptsize, black!80] at (5.61, 0.57) {$s$};
+    \node[font=\scriptsize, blue!70!black] at (5.61, 3.92) {$B_s$};
+
+    % Point (s,b)
+    \fill[blue!65!black] (5.61, 2.78) circle (2.0pt);
+    \node[anchor=east, font=\scriptsize, blue!70!black] at (5.35, 2.84) {$x = s+qb$};
+    \node[anchor=east, font=\scriptsize, black!70] at (5.35, 2.40) {$b \notin \{u,v\}$};
+    \node[anchor=east, font=\scriptsize, black!70] at (5.35, 3.42) {$|B_s| \ge q/R$};
+
+    % Target shift arrow t -> s
+    \draw[->, thick, teal!65!black] (2.48, 1.28) -- (5.34, 1.28);
+    \node[anchor=south, font=\scriptsize, teal!65!black] at (3.91, 1.30) {$Ks = Jt + u - v$};
+    \node[anchor=north, font=\scriptsize, black!70] at (3.91, 1.26) {($s \equiv 2t + u - v$)};
+  \end{scope}
+
+  % ---------- Panel (b): Two-scale elimination ----------
+  \begin{scope}[shift={(6.45,0)}]
+    \node[anchor=south, font=\small\bfseries] at (4.10, 4.46) {(b) Two-scale elimination (Theorem~\ref{thm:fibres})};
+
+    % Stage j invariant C
+    \node[draw=black!55, fill=gray!6, rounded corners=2pt, text width=7.25cm, align=center, inner sep=3.5pt, font=\scriptsize] (stageC) at (4.05, 4.00)
+      {\textbf{Stage $j$:} $C \subseteq G$, \ $\mu(C) \ge \beta_j$,\\ $C - C \subseteq E \cup \bigcup_{i \in I} A_i$ \ ($|I|=R-j$)};
+
+    % Circle-bin refinement C'
+    \node[draw=teal!65!black, fill=teal!6, rounded corners=2pt, text width=7.25cm, align=center, inner sep=3.5pt, font=\scriptsize, below=0.28cm of stageC] (refCp)
+      {\textbf{Circle bins on $\Gamma$:} $C' \subseteq C$ ($\mu(C') \ge \beta_{j+1}$)\\ $|e_k(Jt)-1| \le \eta_j$ for all $t \in C'-C'$, $k \in \Gamma$};
+
+    \draw[->, semithick, black!70] (stageC.south) -- (refCp.north);
+
+    % Left branch: Case 1 (Eliminate colour)
+    \node[draw=blue!55!black, fill=blue!6, rounded corners=2pt, text width=2.80cm, align=center, inner sep=3.5pt, font=\scriptsize, below left=0.34cm and -2.95cm of refCp.south] (case1)
+      {\textbf{Case 1:} $\exists\, i \in I$ with\\ $A_i \cap (C' - C') = \varnothing$};
+
+    \node[draw=blue!65!black, fill=blue!12, rounded corners=2pt, text width=2.80cm, align=center, inner sep=3.5pt, font=\scriptsize, below=0.32cm of case1] (next)
+      {$C \leftarrow C'$, $I \leftarrow I \setminus \{i\}$\\ (advance $j \mapsto j+1$)};
+
+    % Right branch: Case 2 (Contradiction via KC)
+    \node[draw=orange!70!black, fill=orange!7, rounded corners=2pt, text width=4.20cm, align=center, inner sep=3.5pt, font=\scriptsize, below right=0.34cm and -4.35cm of refCp.south] (case2)
+      {\textbf{Case 2:} $\forall\, i \in I$, pick $t_i \in A_i \cap (C'-C')$;\\ Lemma~\ref{lem:shift}: $F_{KA_i}(B_{t_i};0) \le \frac{1}{q}+\eta_j$};
+
+    \node[draw=red!65!black, fill=red!6, rounded corners=2pt, text width=4.20cm, align=center, inner sep=3.5pt, font=\scriptsize, below=0.32cm of case2] (contra)
+      {Intersect with \emph{large} $KC$:\\ $D = KC \cap \bigcap_{i\in I}(B_{t_i}+g_i)$\\ $\kappa_j^2 \le \mu(D)^2 < \frac{1}{2}\kappa_j^2$ \ ($\bot$)};
+
+    \draw[->, semithick, blue!60!black] (refCp.south -| case1.north) -- (case1.north);
+    \draw[->, semithick, blue!65!black] (case1.south) -- (next.north);
+
+    \draw[->, semithick, orange!70!black] (refCp.south -| case2.north) -- (case2.north);
+    \draw[->, semithick, red!65!black] (case2.south) -- (contra.north);
+
+    % Direct arrow from C to KC (decoupling)
+    \draw[->, dashed, semithick, black!65] (stageC.east) -- ++(0.28,0) |- (contra.east)
+      node[pos=0.25, right, font=\scriptsize, black!75, align=left] {uses\\$KC$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Coloured-fibre mechanism. (a)~In $(G \setminus E) \times G$, two equal-coloured digits $u \neq v$ in fibre $t \in A_i$ determine a target fibre $s \in A_i$ via $Ks = Jt + u - v$, where any third digit $b \notin \{u,v\}$ of colour $i$ completes a distinct-coordinate solution. (b)~In Theorem~\ref{thm:fibres}, $C'$ controls Fourier shifts $Jt_i$ on $\Gamma$, while $D$ intersects translates of $B_{t_i}$ with $KC$ rather than $KC'$, avoiding circular dependence between $\eta_j$ and $\beta_{j+1}$.}\label{fig:fibres}
+\end{figure}
 
 For $A, B \subseteq G$ and $z \in G$, define the normalized difference count
 \[
   F_A(B; z) = q^{-2} \sum_{u,v \in B} \1_A(z + u - v).
 \]
-For $k \in G$, let $e_k(x) = \exp(2\pi i kx/q)$ be the additive characters of $G$, and normalize the Fourier transform of $f \colon G \to \C$ by $\widehat{f}(k) = \E_x f(x)\overline{e_k(x)}$. By character orthogonality, $f(x) = \sum_{k \in G} \widehat{f}(k) e_k(x)$ and $\sum_{k \in G} |\widehat{f}(k)|^2 = \E_x |f(x)|^2$. Expanding $\1_A(z + u - v)$ into characters immediately gives
+For $k \in G$, let $e_k(x) = \exp(2\pi i kx/q)$ be the additive characters of $G$, and normalize the Fourier transform of $f \colon G \to \C$ by $\widehat{f}(k) = \E_x f(x)\overline{e_k(x)}$. Character orthogonality gives $f(x) = \sum_{k \in G} \widehat{f}(k) e_k(x)$ and $\sum_{k \in G} |\widehat{f}(k)|^2 = \E_x |f(x)|^2$. Expanding $\1_A(z + u - v)$ in characters yields
 \begin{equation}\label{eq:fourier-rep}
   F_A(B; z) = \sum_{k \in G} \widehat{\1_A}(k)\, e_k(z)\, |\widehat{\1_B}(k)|^2,
   \qquad
   \sum_{k \in G} |\widehat{\1_B}(k)|^2 = \mu(B).
 \end{equation}
-The following shift-stability bound is uniform over all subsets $B \subseteq G$.
+This representation yields a shift-stability bound uniform over all $B \subseteq G$.
 
 \begin{lemma}[Fourier shift stability]\label{lem:shift}
 Let $A \subseteq G$, $z \in G$, and $0 < \eta \le 1$. Suppose that $|e_k(z) - 1| \le \eta$ for every frequency $k \in G$ satisfying $|\widehat{\1_A}(k)| > \eta/2$. Then, for every subset $B \subseteq G$,
@@ -158,16 +265,16 @@ Let $A \subseteq G$, $z \in G$, and $0 < \eta \le 1$. Suppose that $|e_k(z) - 1|
 \end{lemma}
 
 \begin{proof}
-Using \eqref{eq:fourier-rep} and the triangle inequality,
+By \eqref{eq:fourier-rep} and the triangle inequality,
 \[
   \bigl|F_A(B; z) - F_A(B; 0)\bigr|
   \le \sum_{k \in G} |\widehat{\1_A}(k)|\, |e_k(z) - 1|\, |\widehat{\1_B}(k)|^2.
 \]
-For every $k \in G$ we have $|\widehat{\1_A}(k)| \le 1$ and $|e_k(z) - 1| \le 2$. If $|\widehat{\1_A}(k)| > \eta/2$, the hypothesis gives $|\widehat{\1_A}(k)|\,|e_k(z)-1| \le 1 \cdot \eta = \eta$; otherwise $|\widehat{\1_A}(k)|\,|e_k(z)-1| \le (\eta/2)\cdot 2 = \eta$. Summing against the nonnegative weights $|\widehat{\1_B}(k)|^2$, whose total is $\mu(B) \le 1$, gives \eqref{eq:shift-est}.
+For every $k \in G$, we have $|\widehat{\1_A}(k)| \le 1$ and $|e_k(z) - 1| \le 2$. If $|\widehat{\1_A}(k)| > \eta/2$, the hypothesis gives $|\widehat{\1_A}(k)|\,|e_k(z)-1| \le \eta$; otherwise $|\widehat{\1_A}(k)|\,|e_k(z)-1| \le (\eta/2)\cdot 2 = \eta$. Summing against the weights $|\widehat{\1_B}(k)|^2$, which sum to $\mu(B) \le 1$, yields \eqref{eq:shift-est}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:fibres}]
-Fix $R, \Delta \ge 1$. We specify all quantitative parameters in advance, independently of $q$ and $\chi$. Set $\delta = 1/R$ and $\beta_0 = 1$. Put $\kappa_j = \beta_j \delta^R / \Delta$ for $0 \le j \le R$, and define recursively for $0 \le j < R$:
+Fix $R, \Delta \ge 1$. We specify all quantitative parameters in advance, independently of $q$ and $\chi$. Set $\delta = 1/R$, $\beta_0 = 1$, and $\kappa_j = \beta_j \delta^R / \Delta$ for $0 \le j \le R$. Define recursively for $0 \le j < R$:
 \begin{equation}\label{eq:params}
   \eta_j = \frac{\kappa_j^2}{4R},
   \qquad
@@ -175,79 +282,79 @@ Fix $R, \Delta \ge 1$. We specify all quantitative parameters in advance, indepe
   \qquad
   \beta_{j+1} = \beta_j M_j^{-N_j},
 \end{equation}
-where $M_j \ge 1$ is the cardinality of a fixed finite cover of the unit circle $S^1 \subset \C$ by open chordal balls of radius $\eta_j/2$ (supplied by compactness of $S^1$). Assigning each point of $S^1$ to the first ball containing it partitions $S^1$ into $M_j$ bins of chordal diameter at most $\eta_j$. Note that $0 < \beta_{j+1} \le \beta_j \le 1$ and $0 < \kappa_R \le \kappa_j \le \beta_j \le 1$ for all $j$, and also $\eta_j < 1$. Finally, put
+where $M_j \ge 1$ is the size of a fixed finite cover of the unit circle $S^1 \subset \C$ by open chordal balls of radius $\eta_j/2$ (by compactness of $S^1$). Assigning each point of $S^1$ to the first ball containing it partitions $S^1$ into $M_j$ bins of chordal diameter at most $\eta_j$. Note that $0 < \beta_{j+1} \le \beta_j \le 1$, $0 < \kappa_R \le \kappa_j \le \beta_j \le 1$, and $0 < \eta_j < 1$ for all $j$. Put
 \[
   \varepsilon = \frac{\kappa_R^2}{8},
 \]
 and choose $Q \ge 1$ large enough that $R/q < \kappa_R^2/8$ for all $q \ge Q$.
 
-Suppose for contradiction that for some $q \ge Q$, endomorphisms $K, J$ with $|\ker K| \le \Delta$, exceptional set $E$ with $\mu(E) \le \varepsilon$, and $R$-colouring $\chi$ of $(G \setminus E) \times G$, condition \eqref{eq:fibre-hit} fails. For each $t \in G \setminus E$, pick a colour appearing at least $q/R$ times in fibre $t$. Let $A_i \subseteq G \setminus E$ be the set of fibres assigned colour $i$ ($1 \le i \le R$), and for each $t \in A_i$ let $B_t = \{u \in G : \chi(t,u) = i\}$, so that the sets $A_1,\dots,A_R$ partition $G \setminus E$ and $\mu(B_t) \ge \delta$ for every $t \in G \setminus E$.
+Suppose for contradiction that for some $q \ge Q$, endomorphisms $K, J$ with $|\ker K| \le \Delta$, exceptional set $E$ with $\mu(E) \le \varepsilon$, and $R$-colouring $\chi$ of $(G \setminus E) \times G$, condition \eqref{eq:fibre-hit} fails. For each $t \in G \setminus E$, choose a colour appearing at least $q/R$ times in fibre $t$. Let $A_i \subseteq G \setminus E$ be the set of fibres assigned colour $i$ ($1 \le i \le R$), and for $t \in A_i$ let $B_t = \{u \in G : \chi(t,u) = i\}$. Then $A_1,\dots,A_R$ partition $G \setminus E$ and $\mu(B_t) \ge \delta$ for every $t \in G \setminus E$.
 
-Since \eqref{eq:fibre-hit} fails, no pair of distinct $u, v \in B_t$ ($t \in A_i$) can satisfy $Jt + u - v \in KA_i$, as any such pair would yield an $s \in A_i$ fulfilling \eqref{eq:fibre-hit}. Only the diagonal pairs $u = v$ can contribute to $F_{KA_i}(B_t; Jt)$, whence
+Since \eqref{eq:fibre-hit} fails, no pair of distinct $u, v \in B_t$ ($t \in A_i$) satisfies $Jt + u - v \in KA_i$, as any such pair would yield $s \in A_i$ fulfilling \eqref{eq:fibre-hit}. Only diagonal pairs $u = v$ contribute to $F_{KA_i}(B_t; Jt)$, whence
 \begin{equation}\label{eq:diag-bound}
   F_{KA_i}(B_t; Jt) \le \frac{1}{q} \qquad \text{for all } 1 \le i \le R \text{ and } t \in A_i.
 \end{equation}
 
-We now perform a density-increment / colour-elimination induction. At stage $j \in \{0,1,\dots,R\}$, we construct a subset $C \subseteq G$ and an active colour set $I \subseteq \{1,\dots,R\}$ of size $|I| = R - j$ satisfying
+We construct recursively for $j = 0,1,\dots,R$ a subset $C \subseteq G$ and an active colour set $I \subseteq \{1,\dots,R\}$ of size $|I| = R - j$ satisfying
 \begin{equation}\label{eq:inv}
   \mu(C) \ge \beta_j,
   \qquad
   C - C \subseteq E \cup \bigcup_{i \in I} A_i.
 \end{equation}
-For $j = 0$, this holds trivially with $C = G$ and $I = \{1,\dots,R\}$.
+For $j = 0$, take $C = G$ and $I = \{1,\dots,R\}$.
 
-Suppose we have constructed $C$ and $I$ at stage $j < R$. Let
+Given $C$ and $I$ at stage $j < R$, set
 \[
   \Gamma = \bigl\{k \in G : |\widehat{\1_{KA_i}}(k)| > \eta_j/2 \text{ for some } i \in I\bigr\}.
 \]
-By Parseval's identity, each individual set $KA_i$ has fewer than $4/\eta_j^2$ frequencies with $|\widehat{\1_{KA_i}}(k)| > \eta_j/2$, so $|\Gamma| \le |I|\lceil 4/\eta_j^2 \rceil \le N_j$ (in fact, since $|KA_i| \le |A_i|$ and the sets $A_i$ are disjoint, $\sum_{i \in I}\sum_k |\widehat{\1_{KA_i}}(k)|^2 = \sum_{i \in I}\mu(KA_i) \le \sum_{i \in I}\mu(A_i) \le 1$, so $|\Gamma| < 4/\eta_j^2$). Classify each $x \in C$ by the tuple of circle bins containing $e_k(Jx)$ for all $k \in \Gamma$. Since there are at most $M_j^{|\Gamma|} \le M_j^{N_j}$ possible tuples, the pigeonhole principle yields a subset $C' \subseteq C$ with
+By Parseval's identity \eqref{eq:fourier-rep}, each $KA_i$ has fewer than $4/\eta_j^2$ frequencies with $|\widehat{\1_{KA_i}}(k)| > \eta_j/2$, so $|\Gamma| \le |I|\lceil 4/\eta_j^2 \rceil \le N_j$. Classify each $x \in C$ by the tuple of circle bins containing $e_k(Jx)$ for $k \in \Gamma$. Since at most $M_j^{|\Gamma|} \le M_j^{N_j}$ tuples arise, the pigeonhole principle produces $C' \subseteq C$ with
 \[
   \mu(C') \ge \mu(C) M_j^{-N_j} \ge \beta_j M_j^{-N_j} = \beta_{j+1}
 \]
-such that whenever $x, y \in C'$ and $t = x - y$, we have
+such that for all $x, y \in C'$ and $t = x - y$,
 \[
   |e_k(Jt) - 1| = |e_k(Jx) - e_k(Jy)| \le \eta_j \qquad \text{for every } k \in \Gamma.
 \]
 
-If some active colour $i \in I$ satisfies $A_i \cap (C' - C') = \varnothing$, then replacing $(C, I)$ by $(C', I \setminus \{i\})$ preserves \eqref{eq:inv} and advances the induction to stage $j+1$.
+If some active colour $i \in I$ satisfies $A_i \cap (C' - C') = \varnothing$, replacing $(C, I)$ by $(C', I \setminus \{i\})$ preserves \eqref{eq:inv} and completes stage $j+1$.
 
-We show that the complementary case---in which $A_i \cap (C' - C') \neq \varnothing$ for every $i \in I$---is impossible. Pick one representative $t_i \in A_i \cap (C' - C')$ for each $i \in I$. By Lemma~\ref{lem:shift} and \eqref{eq:diag-bound},
+Suppose instead that $A_i \cap (C' - C') \neq \varnothing$ for every $i \in I$. Pick $t_i \in A_i \cap (C' - C')$ for each $i \in I$. By Lemma~\ref{lem:shift} and \eqref{eq:diag-bound},
 \begin{equation}\label{eq:zero-bound}
   F_{KA_i}(B_{t_i}; 0) \le F_{KA_i}(B_{t_i}; Jt_i) + \eta_j \le \frac{1}{q} + \eta_j \qquad (i \in I).
 \end{equation}
-Crucially, we now intersect random translates of the sets $B_{t_i}$ with the \emph{original} set $KC$ rather than $KC'$, avoiding any circular dependence between $\eta_j$ and the density of $C'$. As the shift tuple $(g_i)_{i \in I}$ ranges over $G^I$, each element of $KC$ lies in the intersection $KC \cap \bigcap_{i \in I}(B_{t_i} + g_i)$ for exactly $\prod_{i \in I}|B_{t_i}|$ tuples, so
+We now intersect translates of the sets $B_{t_i}$ with the \emph{original} set $KC$ rather than $KC'$, avoiding circular dependence between $\eta_j$ and the density of $C'$. As $(g_i)_{i \in I}$ ranges over $G^I$, each element of $KC$ lies in $KC \cap \bigcap_{i \in I}(B_{t_i} + g_i)$ for exactly $\prod_{i \in I}|B_{t_i}|$ tuples, giving
 \[
   \sum_{(g_i) \in G^I} \Bigl|KC \cap \bigcap_{i \in I}(B_{t_i} + g_i)\Bigr|
   = |KC| \prod_{i \in I} |B_{t_i}|.
 \]
-Hence there exists a tuple $(g_i)_{i \in I}$ for which $D := KC \cap \bigcap_{i \in I}(B_{t_i} + g_i)$ satisfies
+Hence some tuple $(g_i)_{i \in I}$ yields $D := KC \cap \bigcap_{i \in I}(B_{t_i} + g_i)$ with
 \begin{equation}\label{eq:D-size}
   \mu(D) \ge \mu(KC) \prod_{i \in I} \mu(B_{t_i}) \ge \frac{\mu(C)}{\Delta}\,\delta^{|I|} \ge \frac{\beta_j}{\Delta}\,\delta^R = \kappa_j,
 \end{equation}
-where $\mu(KC) \ge \mu(C)/\Delta$ follows from $|\ker K| \le \Delta$.
+where $\mu(KC) \ge \mu(C)/\Delta$ holds because every fibre of $K$ has size at most $|\ker K| \le \Delta$.
 
-On the other hand, since $D \subseteq KC$, every pair $(u, v) \in D \times D$ has difference $u - v \in K(C - C) \subseteq KE \cup \bigcup_{i \in I} KA_i$ by \eqref{eq:inv}. Summing the pointwise inequality $\1_{D \times D}(u,v) \le \1_{KE}(u-v) + \sum_{i \in I} \1_{KA_i}(u-v)$ over $D \times D$ and dividing by $q^2$ gives
+On the other hand, since $D \subseteq KC$, every $(u, v) \in D \times D$ has $u - v \in K(C - C) \subseteq KE \cup \bigcup_{i \in I} KA_i$ by \eqref{eq:inv}. Summing $\1_{D \times D}(u,v) \le \1_{KE}(u-v) + \sum_{i \in I} \1_{KA_i}(u-v)$ over $D \times D$ and dividing by $q^2$ gives
 \[
   \mu(D)^2 \le F_{KE}(D; 0) + \sum_{i \in I} F_{KA_i}(D; 0).
 \]
-Each prescribed difference in $KE$ arises from at most $|D| \le q$ ordered pairs in $D \times D$, so $F_{KE}(D; 0) \le \mu(KE) \le \mu(E)$. Moreover, for each $i \in I$ we have $D \subseteq B_{t_i} + g_i$, and translating both coordinates by $-g_i$ preserves differences, so $F_{KA_i}(D; 0) \le F_{KA_i}(B_{t_i}; 0)$. Combining these bounds with \eqref{eq:zero-bound} and \eqref{eq:D-size}, and recalling that $\mu(E) \le \varepsilon = \kappa_R^2/8$, $R/q < \kappa_R^2/8$, and $R\eta_j = \kappa_j^2/4$, we obtain
+Each prescribed difference in $KE$ arises from at most $|D| \le q$ ordered pairs in $D \times D$, so $F_{KE}(D; 0) \le \mu(KE) \le \mu(E)$. For each $i \in I$, we have $D \subseteq B_{t_i} + g_i$, and shifting both coordinates by $-g_i$ preserves differences, so $F_{KA_i}(D; 0) \le F_{KA_i}(B_{t_i}; 0)$. Combining these estimates with \eqref{eq:zero-bound} and \eqref{eq:D-size}, and using $\mu(E) \le \varepsilon = \kappa_R^2/8$, $R/q < \kappa_R^2/8$, and $R\eta_j = \kappa_j^2/4$, we obtain
 \[
   \kappa_j^2 \le \mu(D)^2 \le \mu(E) + |I|\left(\frac{1}{q} + \eta_j\right)
   < \frac{\kappa_R^2}{4} + \frac{\kappa_j^2}{4} \le \frac{\kappa_j^2}{2},
 \]
 a contradiction.
 
-Thus the induction proceeds all the way to stage $j = R$, at which $I = \varnothing$, $\mu(C) \ge \beta_R > 0$, and $C - C \subseteq E$. Picking any $c_0 \in C$, we have $C - c_0 \subseteq C - C \subseteq E$, and therefore $\mu(E) \ge \mu(C) \ge \beta_R$. However, since $\kappa_R \le \beta_R \le 1$, we have $\mu(E) \le \varepsilon = \kappa_R^2/8 \le \beta_R/8 < \beta_R$, the final contradiction.
+Thus the induction reaches $j = R$, where $I = \varnothing$, $\mu(C) \ge \beta_R > 0$, and $C - C \subseteq E$. Fixing $c_0 \in C$ gives $C - c_0 \subseteq C - C \subseteq E$, so $\mu(E) \ge \mu(C) \ge \beta_R$. Yet $\kappa_R \le \beta_R \le 1$ gives $\mu(E) \le \varepsilon = \kappa_R^2/8 \le \beta_R/8 < \beta_R$, a contradiction.
 \end{proof}
 
 \section{Three-variable counterexamples}\label{sec:three}
 
 \begin{proof}[Proof of Theorem~\ref{thm:three}]
-Apply Theorem~\ref{thm:fibres} with $\Delta = 1$ to obtain $\varepsilon > 0$ and $Q \ge 1$, increasing $Q$ if necessary so that $Q > 2R$. For any $q \ge Q$, let $G = \Z/q\Z$, $K = \mathrm{id}_G$, and $Jt = 2t$, and suppose that $E \subseteq G$ satisfies $\mu(E) \le \varepsilon$. Given any $R$-colouring of the set of residues modulo $q^2$ whose base-$q$ low digits lie outside $E$, Theorem~\ref{thm:fibres} produces $s, t \notin E$, distinct $u, v \in G$, and a colour $i$ satisfying $s = 2t + u - v$ in $G$, $\chi(t,u) = \chi(t,v) = i$, and $|\{b \in G : \chi(s,b) = i\}| \ge q/R > 2$.
+Apply Theorem~\ref{thm:fibres} with $\Delta = 1$ to obtain $\varepsilon > 0$ and $Q \ge 1$, increasing $Q$ if necessary so that $Q > 2R$. For any $q \ge Q$, let $G = \Z/q\Z$, $K = \mathrm{id}_G$, and $Jt = 2t$, and let $E \subseteq G$ satisfy $\mu(E) \le \varepsilon$. Given an $R$-colouring of the residues modulo $q^2$ whose base-$q$ low digits avoid $E$, Theorem~\ref{thm:fibres} provides $s, t \notin E$, distinct $u, v \in G$, and a colour $i$ satisfying $s = 2t + u - v$ in $G$, $\chi(t,u) = \chi(t,v) = i$, and $|\{b \in G : \chi(s,b) = i\}| \ge q/R > 2$.
 
-Set $y = t + qv$ and $z = t + qu$ in $\Z/q^2\Z$; these are distinct because $u \neq v$. Since there are at least three choices of $b \in G$ with $\chi(s,b) = i$, we may select $b$ so that $x = s + qb$ is distinct from both $y$ and $z$ (even if $s = t$). By \eqref{eq:digit-id}, the triple $(x,y,z)$ is a monochromatic solution to $qx + y - (1+2q)z \equiv 0 \pmod{q^2}$ with pairwise distinct coordinates and all low digits outside $E$.
+Choose $b \in G \setminus \{u,v\}$ with $\chi(s,b) = i$, and set $x = s + qb$, $y = t + qv$, and $z = t + qu$ in $\Z/q^2\Z$. Because $b, v, u \in \{0,\dots,q-1\}$ are pairwise distinct, the residues $x, y, z$ are pairwise distinct (even if $s = t$). By \eqref{eq:digit-id}, $(x,y,z)$ is a monochromatic solution to $qx + y - (1+2q)z \equiv 0 \pmod{q^2}$ with all low digits outside $E$.
 
-The seven nonempty coefficient subsums of $a(q) = (q, 1, -1-2q)$ are listed in Table~\ref{tab:subsums3}. For every $q \ge 3$, each subsum is an integer strictly between $-q^2$ and $q^2$ and nonzero, hence nonzero modulo $q^2$.
+Table~\ref{tab:subsums3} lists the seven nonempty coefficient subsums of $a(q) = (q, 1, -1-2q)$. For $q \ge 3$, every subsum is a nonzero integer strictly between $-q^2$ and $q^2$, hence nonzero modulo $q^2$.
 
 \begin{table}[ht]
 \centering
@@ -266,39 +373,39 @@ $3$ & $-q$ & $m$ \\
 \end{table}
 
 \begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=0.35em]
-  \item \emph{Prime-power units.} Take $q = p$ prime and $E = \{0\}$. Then the residues modulo $p^2$ with low digit outside $E$ form precisely $(\Z/p^2\Z)^\times$, and $\mu(E) = 1/p \le \varepsilon$ whenever $p \ge \max(Q, 3, \varepsilon^{-1})$.
-  \item \emph{Dyadic rings.} Take $q = 2^m$ with $m \ge 2$. From Table~\ref{tab:subsums3}, the maximal $2$-adic valuation among all nonempty subsums is $d = m + 1 < 2m$, achieved by $-2q$. Consequently $2^{2m - d} = 2^{m-1} = q/2$. A residue $t + qu \pmod{q^2}$ is divisible by $q/2$ if and only if $t \in E := \{0, q/2\}$, which has density $\mu(E) = 2/q \le \varepsilon$ whenever $2^m \ge \max(Q, 4, 2\varepsilon^{-1})$. Every coordinate of $(x,y,z)$ therefore avoids divisibility by $2^{m-1}$. \qedhere
+  \item \emph{Prime-power units.} Take $q = p$ prime and $E = \{0\}$. The residues modulo $p^2$ with low digit outside $E$ form precisely $(\Z/p^2\Z)^\times$, and $\mu(E) = 1/p \le \varepsilon$ for $p \ge \max(Q, 3, \varepsilon^{-1})$.
+  \item \emph{Dyadic rings.} Take $q = 2^m$ with $m \ge 2$. By Table~\ref{tab:subsums3}, the maximal $2$-adic valuation among nonempty subsums is $d = m + 1 < 2m$, attained by $-2q$, so $2^{2m - d} = 2^{m-1} = q/2$. A residue $t + qu \pmod{q^2}$ is divisible by $q/2$ if and only if $t \in E := \{0, q/2\}$, which has density $\mu(E) = 2/q \le \varepsilon$ whenever $2^m \ge \max(Q, 4, 2\varepsilon^{-1})$. Every coordinate of $(x,y,z)$ therefore avoids divisibility by $2^{m-1}$. \qedhere
 \end{enumerate}
 \end{proof}
 
 \section{Four distinct unit coefficients}\label{sec:four}
 
-To upgrade Theorem~\ref{thm:three} to an equation whose coefficients are all distinct units modulo $q^2$, one might split the coefficient $q$ into two units summing to $q$, such as $(1+4q) + (-1-3q) = q$. Naively reusing the variable $x$ twice would repeat a coordinate in the solution. We separate the coordinates by lifting an $R$-colouring to a finite shift-word colouring along multiples of $q$ and invoking Theorem~\ref{thm:three} with the enlarged palette.
+Splitting $q = (1+4q) + (-1-3q)$ expresses the nonunit coefficient of $a(q)$ as a sum of two units, while naively repeating $x$ would violate coordinate distinctness. We separate the repeated coordinate by lifting any $R$-colouring to a finite shift-word colouring along multiples of $q$ and applying Theorem~\ref{thm:three} to the enlarged palette.
 
 \begin{proof}[Proof of Theorem~\ref{thm:four}]
-Let $X \subseteq \Z/q^2\Z$ denote $(\Z/p^2\Z)^\times$ in case~(1) (with $q = p$ prime) and $\{x \in \Z/2^{2m}\Z : 2^{m-1} \nmid x\}$ in case~(2) (with $q = 2^m$, $m \ge 3$). In both cases $X$ is invariant under translation by $q$: adding $q$ neither changes the residue modulo $p$ nor affects divisibility by $2^{m-1} = q/2$.
+Let $X \subseteq \Z/q^2\Z$ denote $(\Z/p^2\Z)^\times$ in case~(1) ($q = p$ prime) and $\{x \in \Z/2^{2m}\Z : 2^{m-1} \nmid x\}$ in case~(2) ($q = 2^m$, $m \ge 3$). In both cases $X$ is invariant under translation by $q$: adding $q$ preserves the residue modulo $p$ and divisibility by $2^{m-1} = q/2$.
 
-Fix $R \ge 1$ and put $L = 5R$. Given any $R$-colouring $\chi \colon X \to \{1,\dots,R\}$, define a word colouring $\widetilde{\chi} \colon X \to \{1,\dots,R\}^L$ by
+Fix $R \ge 1$ and put $L = 5R$. Given an $R$-colouring $\chi \colon X \to \{1,\dots,R\}$, define $\widetilde{\chi} \colon X \to \{1,\dots,R\}^L$ by
 \[
   \widetilde{\chi}(x) = \bigl(\chi(x + qj)\bigr)_{0 \le j < L}.
 \]
-In case~(2), extend $\widetilde{\chi}$ arbitrarily to the whole ring $\Z/q^2\Z$ using the same palette of size $R^L$. Choose $q \ge \max(L, 8)$ sufficiently large that Theorem~\ref{thm:three} applies to the palette size $R^L$; in both cases this yields pairwise distinct $x, y, z \in X$ with $\widetilde{\chi}(x) = \widetilde{\chi}(y) = \widetilde{\chi}(z)$ and $qx + y - (1+2q)z \equiv 0 \pmod{q^2}$.
+In case~(2), extend $\widetilde{\chi}$ arbitrarily to $\Z/q^2\Z$ using the same palette of size $R^L$. Choose $q \ge \max(L, 8)$ large enough that Theorem~\ref{thm:three} applies to palette size $R^L$; in both cases this gives pairwise distinct $x, y, z \in X$ with $\widetilde{\chi}(x) = \widetilde{\chi}(y) = \widetilde{\chi}(z)$ and $qx + y - (1+2q)z \equiv 0 \pmod{q^2}$.
 
-Since $L = 5R$, the pigeonhole principle yields a colour $c \in \{1,\dots,R\}$ occurring in at least five indices of the common word $\widetilde{\chi}(x)$. Fix one such index $e \in \{0,\dots,L-1\}$ and let $f \in \{0,\dots,L-1\}$ be another index of colour $c$. Consider the ordered quadruple
+Since $L = 5R$, some colour $c \in \{1,\dots,R\}$ occurs in at least five coordinates of the common word $\widetilde{\chi}(x)$. Fix one such index $e \in \{0,\dots,L-1\}$ and let $f \in \{0,\dots,L-1\}$ be another index of colour $c$. Consider the quadruple
 \begin{equation}\label{eq:quad}
   (x_1, x_2, x_3, x_4) = (x + qe,\; x + qf,\; y + qf,\; z + qe) \in X^4.
 \end{equation}
-Because $\widetilde{\chi}(x) = \widetilde{\chi}(y) = \widetilde{\chi}(z)$ and both $e$ and $f$ carry colour $c$, all four entries of \eqref{eq:quad} have colour $c$ under $\chi$.
+Since $\widetilde{\chi}(x) = \widetilde{\chi}(y) = \widetilde{\chi}(z)$ and both $e$ and $f$ carry colour $c$, all four entries of \eqref{eq:quad} have colour $c$ under $\chi$.
 
-Within the two pairs sharing a shift, we have $x + qe \neq z + qe$ and $x + qf \neq y + qf$ because $x, y, z$ are pairwise distinct. Moreover, since $L \le q$, the map $f \mapsto qf \pmod{q^2}$ is injective on $\{0,\dots,L-1\}$. Therefore each of the four cross-shift equations $w = w'$ with $w \in \{x+qe, z+qe\}$ and $w' \in \{x+qf, y+qf\}$ admits at most one solution $f \in \{0,\dots,L-1\}$ (one of which is $f = e$). Removing at most four indices from the at least five indices of colour $c$ leaves an admissible $f$ for which the four coordinates in \eqref{eq:quad} are pairwise distinct.
+For the same-shift pairs, $x + qe \neq z + qe$ and $x + qf \neq y + qf$ because $x, y, z$ are pairwise distinct. Since $L \le q$, the map $f \mapsto qf \pmod{q^2}$ is injective on $\{0,\dots,L-1\}$, so each of the four cross-shift equations $w = w'$ with $w \in \{x+qe, z+qe\}$ and $w' \in \{x+qf, y+qf\}$ admits at most one solution $f \in \{0,\dots,L-1\}$ (one of which is $f = e$). Excluding at most four indices from the at least five indices of colour $c$ leaves an admissible $f$ making the four coordinates in \eqref{eq:quad} pairwise distinct.
 
-Evaluating the linear form $a'(q) = (1+4q, -1-3q, 1, -1-2q)$ on \eqref{eq:quad}, the unshifted part is $(1+4q - 1 - 3q)x + y - (1+2q)z = qx + y - (1+2q)z \equiv 0 \pmod{q^2}$, while the shift contribution equals
+Evaluating $a'(q) = (1+4q, -1-3q, 1, -1-2q)$ on \eqref{eq:quad}, the unshifted sum is $(1+4q - 1 - 3q)x + y - (1+2q)z = qx + y - (1+2q)z \equiv 0 \pmod{q^2}$, and the shift sum is
 \[
   qe\bigl((1+4q) + (-1-2q)\bigr) + qf\bigl((-1-3q) + 1\bigr) = q^2(2e - 3f) \equiv 0 \pmod{q^2}.
 \]
 Thus \eqref{eq:quad} is a monochromatic solution to $a'(q) \cdot (x_1,x_2,x_3,x_4) \equiv 0 \pmod{q^2}$ in $X^4$ with pairwise distinct coordinates.
 
-It remains to verify the arithmetic properties of $a'(q)$. Each coefficient is congruent to $\pm 1 \pmod q$ and is therefore a unit modulo $q^2$. As integers, the four entries are distinct and lie in an interval of length $(1+4q) - (-1-3q) = 7q + 2 < q^2$ for all $q \ge 8$, so they represent four pairwise distinct units modulo $q^2$. Finally, all fifteen nonempty subsums of $a'(q)$ are recorded in Table~\ref{tab:subsums4}. Every subsum is a nonzero integer of absolute value at most $5q + 2 < q^2$ for $q \ge 8$, hence nonzero modulo $q^2$. When $q = 2^m$ with $m \ge 3$, the odd subsums have $2$-adic valuation $0$, the two sums $2 + 4q$ and $-2 - 5q$ have valuation $1$, and the remaining sums ($\pm q, -3q, \pm 2q$) have valuation at most $m+1 < 2m$, with $m+1$ attained by $\pm 2q$.
+Finally, each entry of $a'(q)$ is congruent to $\pm 1 \pmod q$ and is thus a unit modulo $q^2$. As integers, the four entries are distinct and span an interval of length $(1+4q) - (-1-3q) = 7q + 2 < q^2$ for $q \ge 8$, so they represent four pairwise distinct units modulo $q^2$. Table~\ref{tab:subsums4} records all fifteen nonempty subsums of $a'(q)$; each is a nonzero integer of absolute value at most $5q + 2 < q^2$ for $q \ge 8$, hence nonzero modulo $q^2$. For $q = 2^m$ ($m \ge 3$), odd subsums have $2$-adic valuation $0$, the sums $2+4q$ and $-2-5q$ have valuation $1$, and the remaining sums ($\pm q, -3q, \pm 2q$) have valuation at most $m+1 < 2m$, with $m+1$ attained by $\pm 2q$.
 \end{proof}
 
 \begin{table}[ht]
@@ -320,19 +427,19 @@ $4$ & $-q$ & $m$ \\
 
 \section{Formal verification and small finite refutations}\label{sec:formal}
 
-The complete proofs of Theorems~\ref{thm:three} and~\ref{thm:four}---together with the literal fixed-arity negations of both conjectures---have been formally verified in Lean~4.33.1 (pinned to Mathlib commit \texttt{0df444a3}) with no \texttt{sorry} and no custom axioms. The formalization is organized into thirteen modules under the namespace \texttt{ModularFibers}:
-\begin{itemize}[leftmargin=2em, itemsep=0.25em]
-  \item \emph{Finite Fourier analysis and coloured fibres:} \texttt{Fourier.lean}, \texttt{Transforms.lean}, \texttt{Arcs.lean}, \texttt{Counts.lean}, \texttt{Packing.lean}, and \texttt{Grid.lean} prove orthogonality, Fourier inversion, Parseval's identity (using unnormalized sums $\sum_k |\sum_x f(x)\overline{e_k(x)}|^2 = q\sum_x |f(x)|^2$), Lemma~\ref{lem:shift}, the compactness circle partition, exact translation averaging, and Theorem~\ref{thm:fibres} (\texttt{colored\_fibres}).
-  \item \emph{Arithmetic rows, lifting, and literal negations:} \texttt{Rows.lean}, \texttt{Digits.lean}, \texttt{Lifting.lean}, \texttt{Applications.lean}, and \texttt{Conjectures.lean} (assembled in \texttt{Fibers.lean}) establish the equivalence between integer and residue-ring $2$-adic depth for exponents $j \le r$, the four uniform asymptotic theorems (\texttt{prime\_\allowbreak three\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak three\_\allowbreak eventually}, \texttt{prime\_\allowbreak four\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak four\_\allowbreak eventually}), and the four fixed-arity refutations (\texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak three}, \texttt{not\_\allowbreak milicevic\_\allowbreak three}, \texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak four}, \texttt{not\_\allowbreak milicevic\_\allowbreak four}).
-  \item \emph{Ramsey comparison:} \texttt{RamseyComparison.lean} establishes a finite Ramsey bound for the three faces used in Proposition~\ref{prop:ramsey} and deduces the prime-square counterexample for $(1,1,-1-p)$, including nonvanishing subsums and injective unit solutions (\texttt{ramsey\_prime\_units}).
+The complete proofs of Theorems~\ref{thm:three} and~\ref{thm:four}, Proposition~\ref{prop:ramsey}, and the literal fixed-arity refutations are formalized in Lean~4.33.1 (Mathlib commit \texttt{0df444a3}) with no \texttt{sorry} or custom axioms across thirteen modules in \texttt{ModularFibers}:
+\begin{itemize}[leftmargin=1.8em, itemsep=0.15em]
+  \item \emph{Fourier estimates and fibres:} \texttt{Fourier.lean}, \texttt{Transforms.lean}, \texttt{Arcs.lean}, \texttt{Counts.lean}, \texttt{Packing.lean}, and \texttt{Grid.lean} prove character orthogonality, Fourier inversion, Parseval's identity ($\sum_k |\sum_x f(x)\overline{e_k(x)}|^2 = q\sum_x |f(x)|^2$), Lemma~\ref{lem:shift}, circle-arc binning, translation averaging, and Theorem~\ref{thm:fibres} (\texttt{colored\_fibres}).
+  \item \emph{Rows, lifting, and refutations:} \texttt{Rows.lean}, \texttt{Digits.lean}, \texttt{Lifting.lean}, \texttt{Applications.lean}, and \texttt{Conjectures.lean} (bundled in \texttt{Fibers.lean}) link integer and residue-ring $2$-adic depth for $j \le r$, proving the uniform theorems (\texttt{prime\_\allowbreak three\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak three\_\allowbreak eventually}, \texttt{prime\_\allowbreak four\_\allowbreak eventually}, \texttt{dyadic\_\allowbreak four\_\allowbreak eventually}) and fixed-arity negations (\texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak three}, \texttt{not\_\allowbreak milicevic\_\allowbreak three}, \texttt{not\_\allowbreak fox\_\allowbreak kleitman\_\allowbreak four}, \texttt{not\_\allowbreak milicevic\_\allowbreak four}).
+  \item \emph{Ramsey comparison:} \texttt{RamseyComparison.lean} bounds the three faces in Proposition~\ref{prop:ramsey} and deduces the prime-square counterexample for $(1,1,-1-p)$ (\texttt{ramsey\_prime\_units}).
 \end{itemize}
-An automated verification script (\texttt{python3 scripts/verify.py}) rebuilds all thirteen modules from a clean state, checks all $35$ audited declarations against Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and replays both individual modules and the umbrella environment into a fresh Lean kernel.
+Running \texttt{python3 scripts/verify.py} rebuilds all thirteen modules cleanly, audits all $35$ declarations against Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and replays both individual modules and the umbrella environment into a fresh kernel.
 
-Although Theorem~\ref{thm:fibres} is asymptotic in $q$, the failure of small fixed palettes occurs already at tiny moduli. For $q = 5$, the unit group $(\Z/25\Z)^\times$ has $20$ elements and $5x + y - 11z \equiv 0 \pmod{25}$ admits $240$ unordered pairwise-distinct solution triples; encoding $3$-colourability produces a SAT instance with $60$ variables and $740$ clauses whose unsatisfiability is certified by a replayable DRAT proof. Similarly, for $q = 8$, the $48$ residues modulo $64$ not divisible by $4$ yield $1{,}776$ unordered pairwise-distinct solution triples of $8x + y - 17z \equiv 0 \pmod{64}$, and the resulting $3$-colouring SAT instance ($144$ variables, $5{,}376$ clauses) likewise admits a verified DRAT refutation. All Lean source files, verification logs, Python checks, and DRAT certificates are available in the \href{https://github.com/zxcipo753/modular-rado-counterexamples}{source repository} and the \href{https://doi.org/10.5281/zenodo.24780096}{versioned archive}.
+Monochromatic solutions already emerge at tiny moduli for three colours. When $q = 5$, $(\Z/25\Z)^\times$ has $20$ elements and $5x + y - 11z \equiv 0 \pmod{25}$ admits $240$ unordered pairwise-distinct triples ($60$ variables, $740$ clauses, DRAT-verified). When $q = 8$, the $48$ residues modulo $64$ indivisible by $4$ yield $1{,}776$ unordered pairwise-distinct triples of $8x + y - 17z \equiv 0 \pmod{64}$ ($144$ variables, $5{,}376$ clauses, DRAT-verified). All Lean sources, logs, Python checks, and DRAT certificates are in the \href{https://github.com/zxcipo753/modular-rado-counterexamples}{source repository} and on \href{https://doi.org/10.5281/zenodo.24776930}{Zenodo} (Concept DOI \texttt{10.5281/zenodo.24776930}).
 
 \section*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean~4 formalization and drafting. Google Gemini assisted with verification review and manuscript editing.
+Peiwei Wu and Qian Peng directed the investigation towards the modular boundedness conjectures, requested distinct unit coefficients and pairwise distinct solution coordinates, and reviewed parts of the mathematical arguments and formal statements. Codex assisted with the constructions, source comparisons, computational checks, Lean~4 formalization, and drafting. Google Gemini assisted with verification review and manuscript editing.
 
 \begin{thebibliography}{6}
 

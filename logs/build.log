@@ -7,18 +7,18 @@ exit 0
 lake clean modularFibers
 exit 0
 lake build Fibers
-✔ [3253/3266] Built Fibers.Fourier (2.5s)
+✔ [3253/3266] Built Fibers.Fourier (15s)
 ✔ [3254/3266] Built Fibers.Transforms (2.9s)
 ✔ [3255/3266] Built Fibers.Counts (3.1s)
-✔ [3256/3266] Built Fibers.Rows (3.2s)
-✔ [3257/3266] Built Fibers.Packing (2.0s)
+✔ [3256/3266] Built Fibers.Rows (3.3s)
+✔ [3257/3266] Built Fibers.Packing (3.0s)
 ✔ [3258/3266] Built Fibers.Arcs (3.5s)
-✔ [3259/3266] Built Fibers.Grid (3.8s)
-✔ [3260/3266] Built Fibers.Digits (3.8s)
-✔ [3261/3266] Built Fibers.Lifting (5.8s)
-✔ [3262/3266] Built Fibers.Applications (4.9s)
-✔ [3263/3266] Built Fibers.Conjectures (3.2s)
-✔ [3264/3266] Built Fibers.RamseyComparison (12s)
-✔ [3265/3266] Built Fibers (2.7s)
+✔ [3259/3266] Built Fibers.Grid (3.1s)
+✔ [3260/3266] Built Fibers.Digits (2.6s)
+✔ [3261/3266] Built Fibers.Lifting (3.0s)
+✔ [3262/3266] Built Fibers.Applications (3.5s)
+✔ [3263/3266] Built Fibers.Conjectures (2.4s)
+✔ [3264/3266] Built Fibers.RamseyComparison (9.7s)
+✔ [3265/3266] Built Fibers (2.8s)
 Build completed successfully (3266 jobs).
 exit 0
