@@ -6,6 +6,7 @@ replaying Fibers.Rows
 replaying Fibers.Digits
 replaying Fibers.Packing
 replaying Fibers.Arcs
+replaying Fibers.RamseyThreeUnits
 replaying Fibers.Grid
 replaying Fibers.Counts
 replaying Fibers.Lifting

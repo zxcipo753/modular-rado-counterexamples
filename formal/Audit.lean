@@ -36,3 +36,7 @@ import Fibers
 #print axioms ModularFibers.finite_ramsey_faces
 #print axioms ModularFibers.ramsey_subsums
 #print axioms ModularFibers.ramsey_prime_units
+#print axioms RamseyThreeUnits.row_conditions
+#print axioms RamseyThreeUnits.dyadic_depth
+#print axioms RamseyThreeUnits.prime_square
+#print axioms RamseyThreeUnits.dyadic_square

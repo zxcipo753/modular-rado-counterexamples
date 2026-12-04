@@ -7,18 +7,19 @@ exit 0
 lake clean modularFibers
 exit 0
 lake build Fibers
-✔ [3253/3266] Built Fibers.Fourier (15s)
-✔ [3254/3266] Built Fibers.Transforms (2.9s)
-✔ [3255/3266] Built Fibers.Counts (3.1s)
-✔ [3256/3266] Built Fibers.Rows (3.3s)
-✔ [3257/3266] Built Fibers.Packing (3.0s)
-✔ [3258/3266] Built Fibers.Arcs (3.5s)
-✔ [3259/3266] Built Fibers.Grid (3.1s)
-✔ [3260/3266] Built Fibers.Digits (2.6s)
-✔ [3261/3266] Built Fibers.Lifting (3.0s)
-✔ [3262/3266] Built Fibers.Applications (3.5s)
-✔ [3263/3266] Built Fibers.Conjectures (2.4s)
-✔ [3264/3266] Built Fibers.RamseyComparison (9.7s)
-✔ [3265/3266] Built Fibers (2.8s)
-Build completed successfully (3266 jobs).
+✔ [3253/3267] Built Fibers.Fourier (14s)
+✔ [3254/3267] Built Fibers.Transforms (2.0s)
+✔ [3255/3267] Built Fibers.Rows (3.2s)
+✔ [3256/3267] Built Fibers.Counts (3.2s)
+✔ [3257/3267] Built Fibers.Packing (3.1s)
+✔ [3258/3267] Built Fibers.Arcs (3.5s)
+✔ [3259/3267] Built Fibers.Grid (3.1s)
+✔ [3260/3267] Built Fibers.Digits (2.7s)
+✔ [3261/3267] Built Fibers.Lifting (4.1s)
+✔ [3262/3267] Built Fibers.Applications (3.9s)
+✔ [3263/3267] Built Fibers.Conjectures (2.0s)
+✔ [3264/3267] Built Fibers.RamseyComparison (10s)
+✔ [3265/3267] Built Fibers.RamseyThreeUnits (10s)
+✔ [3266/3267] Built Fibers (2.3s)
+Build completed successfully (3267 jobs).
 exit 0

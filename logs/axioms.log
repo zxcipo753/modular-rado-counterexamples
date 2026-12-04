@@ -34,4 +34,8 @@ lake env lean Audit.lean
 'ModularFibers.finite_ramsey_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ModularFibers.ramsey_subsums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ModularFibers.ramsey_prime_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyThreeUnits.row_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyThreeUnits.dyadic_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyThreeUnits.prime_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyThreeUnits.dyadic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0
